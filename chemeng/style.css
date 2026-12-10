@@ -136,3 +136,15 @@ html.dark .btn-github { background: #3a434b; }
 .points { margin: 8px 0 0 18px; color: var(--muted); font-size: .95rem; }
 .points li { margin-bottom: 4px; }
 .sub-title { margin-top: 56px; }
+
+/* Charts and stat tiles in project figures */
+.chart-wrap { flex-direction: column; aspect-ratio: auto; padding: 14px 12px 10px; margin: 0; }
+.chart { width: 100%; height: auto; font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.chart .dots circle { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.chart-wrap figcaption { font-family: Inter, sans-serif; font-size: .78rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.project-figure.stats { flex-direction: column; gap: 14px; aspect-ratio: auto; padding: 22px; align-items: stretch; }
+.stat { display: flex; align-items: center; gap: 16px; }
+.stat .num { font-family: Inter, sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--text); min-width: 110px; }
+.stat .lbl { font-family: Inter, sans-serif; font-size: .82rem; line-height: 1.35; }

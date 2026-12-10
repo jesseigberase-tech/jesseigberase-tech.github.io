@@ -50,41 +50,50 @@
     <section id="projects" class="section">
       <h2 class="section-title">Academic projects</h2>
 
-      <article class="project compact">
+      <article class="project">
         <div class="project-text">
-          <p class="project-meta">Dalhousie University · Fall 2025 – Winter 2026 · <span class="status done">Completed</span></p>
-          <h3>Process &amp; Thermofluids Analysis</h3>
+          <p class="project-meta">CHEE 2203 · Dalhousie University · Winter 2026 · <span class="status done">Completed</span></p>
+          <h3>Batch Distillation &amp; Azeotropes</h3>
           <ul class="points">
-            <li>Calculated flow rates, heat loads and equipment limits for chemical processes using material
-              and energy balances and process flow diagrams.</li>
-            <li>Analysed fluid flow and pressure losses in pipelines using fluid mechanics fundamentals.</li>
+            <li>Ran single-stage batch distillations of a binary mixture (starting at 80 mol% light component)
+              in an interactive simulator, across three draw-off sizes.</li>
+            <li>Compared an ideal mixture with a minimum-boiling azeotrope, building distillation curves and
+              x–y diagrams for each.</li>
+            <li>Found component boiling points of about 77 °C and 105 °C, and showed the azeotropic system
+              needs a higher starting temperature to separate.</li>
           </ul>
-          <ul class="tags"><li>Mass &amp; energy balances</li><li>Fluid mechanics</li><li>PFDs</li></ul>
+          <ul class="tags"><li>Separations</li><li>VLE / x–y diagrams</li><li>Excel</li></ul>
         </div>
+        <figure class="project-figure chart-wrap">
+          <svg class="chart" viewBox="0 0 400 300" role="img" aria-label="Still temperature rises from 79.8 to 85.9 degrees C as 0.77 mol of a 1 mol batch is distilled">
+            <line x1="48" x2="384" y1="239.1" y2="239.1" class="grid"/><text x="40" y="243.1" text-anchor="end">80</text><line x1="48" x2="384" y1="171.7" y2="171.7" class="grid"/><text x="40" y="175.7" text-anchor="end">82</text><line x1="48" x2="384" y1="104.3" y2="104.3" class="grid"/><text x="40" y="108.3" text-anchor="end">84</text><line x1="48" x2="384" y1="36.9" y2="36.9" class="grid"/><text x="40" y="40.9" text-anchor="end">86</text><text x="48.0" y="274" text-anchor="middle">0.0</text><text x="132.0" y="274" text-anchor="middle">0.2</text><text x="216.0" y="274" text-anchor="middle">0.4</text><text x="300.0" y="274" text-anchor="middle">0.6</text><text x="384.0" y="274" text-anchor="middle">0.8</text>
+            <text x="216.0" y="294" text-anchor="middle">Moles distilled (of 1 mol feed)</text>
+            <text x="12" y="138.0" text-anchor="middle" transform="rotate(-90 12 138.0)">Still temperature (°C)</text>
+            <polyline points="48.0,245.9 90.0,239.1 127.8,229.0 169.8,215.5 207.6,202.1 249.6,181.8 291.6,154.9 329.4,111.0 371.4,40.2" class="line"/>
+            <g class="dots"><circle cx="48.0" cy="245.9" r="3.5"/><circle cx="90.0" cy="239.1" r="3.5"/><circle cx="127.8" cy="229.0" r="3.5"/><circle cx="169.8" cy="215.5" r="3.5"/><circle cx="207.6" cy="202.1" r="3.5"/><circle cx="249.6" cy="181.8" r="3.5"/><circle cx="291.6" cy="154.9" r="3.5"/><circle cx="329.4" cy="111.0" r="3.5"/><circle cx="371.4" cy="40.2" r="3.5"/></g>
+          </svg>
+          <figcaption>Ideal system, 0.10 mol per flask: the still heats up as the light component is used up.</figcaption>
+        </figure>
       </article>
 
-      <article class="project compact">
+      <article class="project">
         <div class="project-text">
-          <p class="project-meta">Dalhousie University · Winter 2026 · <span class="status done">Completed</span></p>
-          <h3>Distillation Column Laboratory</h3>
+          <p class="project-meta">CHEE 2203 · Dalhousie University · Winter 2026 · <span class="status done">Completed</span></p>
+          <h3>Aspirin Synthesis &amp; Purification</h3>
           <ul class="points">
-            <li>Measured how reflux ratio changed the separation performance of a distillation column.</li>
-            <li>Compared lab data against theoretical predictions in Excel and reported sources of error.</li>
+            <li>Synthesised acetylsalicylic acid from salicylic acid and acetic anhydride under reflux in a
+              virtual lab (Royal Society of Chemistry), over three trials.</li>
+            <li>Purified the crude product by vacuum filtration and recrystallisation from ethanol, and checked
+              purity with thin-layer chromatography.</li>
+            <li>Calculated yields with limiting-reagent analysis and studied how reaction time and temperature
+              affect yield, finding an optimum near 20 minutes at 80 °C.</li>
           </ul>
-          <ul class="tags"><li>Separations</li><li>Lab work</li><li>Excel</li></ul>
+          <ul class="tags"><li>Batch reaction</li><li>Crystallisation</li><li>TLC</li><li>Yield analysis</li></ul>
         </div>
-      </article>
-
-      <article class="project compact">
-        <div class="project-text">
-          <p class="project-meta">Chemistry for Engineers · Winter 2026 · <span class="status done">Completed</span></p>
-          <h3>Aspirin Synthesis</h3>
-          <ul class="points">
-            <li>Synthesised acetylsalicylic acid by batch esterification, following an SOP and chemical
-              safety protocols.</li>
-            <li>Determined theoretical and percent yield using limiting reagent analysis.</li>
-          </ul>
-          <ul class="tags"><li>Batch reaction</li><li>Lab safety</li><li>Yield analysis</li></ul>
+        <div class="project-figure stats">
+          <div class="stat"><span class="num">74.3%</span><span class="lbl">Average crude yield<br>(±0.6%, 3 trials)</span></div>
+          <div class="stat"><span class="num">60%</span><span class="lbl">Yield after<br>recrystallisation</span></div>
+          <div class="stat"><span class="num">80 °C</span><span class="lbl">Best temperature,<br>~20 min reaction</span></div>
         </div>
       </article>
 
@@ -229,6 +238,8 @@
           <h3>Bachelor of Engineering, Chemical Engineering · Dalhousie University</h3>
           <p>Relevant coursework: Material &amp; Energy Balances, Chemical Reaction Engineering, Thermal Unit
             Operations, Fluid Mechanics, Transport Phenomena, Materials Engineering.</p>
+          <p>Coursework included calculating flow rates, heat loads and equipment limits from material and
+            energy balances and PFDs, and analysing pressure losses in piping systems.</p>
         </div>
       </div>
     </section>
