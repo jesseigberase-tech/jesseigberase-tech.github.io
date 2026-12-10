@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eseosa | Chemical Engineering Portfolio</title>
+  <meta name="description" content="Chemical engineering student portfolio: process design tools, apparatus models and engineering projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+  </script>
+</head>
+<body>
+
+  <!-- Side rail navigation (desktop) -->
+  <aside class="rail">
+    <nav id="rail-nav">
+      <a href="#intro" class="active">Intro</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐ <span>Dark</span></button>
+  </aside>
+
+  <main>
+    <!-- Intro -->
+    <section id="intro" class="hero">
+      <p class="meta">Last updated: <span id="updated">December 2026</span></p>
+      <p class="kicker">Chemical engineering portfolio</p>
+      <h1>Eseosa</h1>
+      <h2 class="role">Chemical Engineering Student</h2>
+      <p class="lead">I build models and design tools for the equipment that runs chemical plants:
+        distillation columns, reactors, heat exchangers and pumps. Each project here turns the theory
+        from lectures into something you can run, test and compare against real data.</p>
+      <div class="buttons">
+        <!-- <a class="btn btn-dark" href="mailto:YOUR_EMAIL">Email me</a> -->
+        <a class="btn btn-linkedin" href="https://www.linkedin.com/in/jesse-igberase-63305824a/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-github" href="https://github.com/jesseigberase-tech" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <article class="project">
+        <div class="project-text">
+          <p class="project-meta">Separation processes · <span class="status wip">In progress</span></p>
+          <h3>Distillation Column Designer</h3>
+          <p>Designs binary distillation columns using McCabe–Thiele and the Fenske–Underwood–Gilliland
+            shortcut method. Plots operating lines and stages, finds minimum reflux and estimates the
+            number of real trays from tray efficiency.</p>
+          <ul class="tags"><li>Python</li><li>VLE</li><li>Matplotlib</li></ul>
+          <div class="project-links"><span class="soon">Code and write-up coming soon</span></div>
+        </div>
+        <div class="project-figure"><span>Diagram / screenshot</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <p class="project-meta">Heat transfer · <span class="status planned">Planned</span></p>
+          <h3>Shell-and-Tube Heat Exchanger Sizer</h3>
+          <p>Sizes shell-and-tube exchangers with the LMTD and ε-NTU methods, using Kern's method for
+            shell-side coefficients. Includes pressure-drop checks and a simple cost estimate.</p>
+          <ul class="tags"><li>Python</li><li>Heat transfer</li></ul>
+          <div class="project-links"><span class="soon">Coming soon</span></div>
+        </div>
+        <div class="project-figure"><span>Diagram / screenshot</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <p class="project-meta">Reaction engineering · <span class="status planned">Planned</span></p>
+          <h3>Reactor Design Simulator</h3>
+          <p>Compares CSTR and PFR designs for different reaction kinetics, including non-isothermal
+            operation, conversion and temperature profiles, and reactors in series.</p>
+          <ul class="tags"><li>Python</li><li>SciPy ODE solvers</li><li>Kinetics</li></ul>
+          <div class="project-links"><span class="soon">Coming soon</span></div>
+        </div>
+        <div class="project-figure"><span>Diagram / screenshot</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-text">
+          <p class="project-meta">Fluid mechanics · <span class="status planned">Planned</span></p>
+          <h3>Pump &amp; Piping System Calculator</h3>
+          <p>Builds system curves from Darcy–Weisbach friction losses and the Colebrook equation, checks
+            NPSH, and finds the pump operating point for a given pipe network.</p>
+          <ul class="tags"><li>Python</li><li>Fluid mechanics</li></ul>
+          <div class="project-links"><span class="soon">Coming soon</span></div>
+        </div>
+        <div class="project-figure"><span>Diagram / screenshot</span></div>
+      </article>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <h2 class="section-title">Experience</h2>
+      <div class="entry">
+        <p class="entry-date">MM/YYYY – PRESENT</p>
+        <div>
+          <h3>Role title · Organisation</h3>
+          <p>Placement, internship, lab work, society or volunteering. Describe what you did and what
+            changed because of it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="entry">
+        <p class="entry-date">YYYY – YYYY</p>
+        <div>
+          <h3>BEng / MEng Chemical Engineering · University name</h3>
+          <p>Relevant modules: thermodynamics, fluid mechanics, heat &amp; mass transfer, reaction
+            engineering, separation processes, process design.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Engineering</h3>
+          <ul><li>Process design &amp; mass/energy balances</li><li>Thermodynamics &amp; phase equilibria</li>
+            <li>Heat &amp; mass transfer</li><li>Reaction engineering</li><li>Fluid mechanics</li></ul>
+        </div>
+        <div>
+          <h3>Software</h3>
+          <ul><li>Python (NumPy, SciPy, Matplotlib)</li><li>Excel</li><li>Process simulation</li>
+            <li>Git &amp; GitHub</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <h2 class="section-title">Contact</h2>
+      <p class="lead">Open to internships, placements and project collaborations.</p>
+      <div class="buttons">
+        <!-- <a class="btn btn-dark" href="mailto:YOUR_EMAIL">Email me</a> -->
+        <a class="btn btn-linkedin" href="https://www.linkedin.com/in/jesse-igberase-63305824a/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-github" href="https://github.com/jesseigberase-tech" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <footer class="footer">© <span id="year"></span> Eseosa · Hosted on GitHub Pages</footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark mode toggle
+    const toggle = document.getElementById('theme-toggle');
+    const label = toggle.querySelector('span');
+    const setLabel = () => label.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+    setLabel();
+    toggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      setLabel();
+    });
+
+    // Highlight the current section in the side rail
+    const links = [...document.querySelectorAll('#rail-nav a')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section').forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
