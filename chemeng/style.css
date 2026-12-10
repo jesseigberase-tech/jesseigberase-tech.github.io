@@ -148,3 +148,7 @@ html.dark .btn-github { background: #3a434b; }
 .stat { display: flex; align-items: center; gap: 16px; }
 .stat .num { font-family: Inter, sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--text); min-width: 110px; }
 .stat .lbl { font-family: Inter, sans-serif; font-size: .82rem; line-height: 1.35; }
+
+/* Vertical (Shorts) video embed */
+.project-figure.video { aspect-ratio: 9 / 16; max-height: 520px; justify-self: center; width: 100%; max-width: 300px; background: #000; }
+.project-figure.video iframe { width: 100%; height: 100%; border: 0; }
