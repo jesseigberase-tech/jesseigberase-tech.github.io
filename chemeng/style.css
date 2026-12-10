@@ -130,3 +130,9 @@ html.dark .btn-github { background: #3a434b; }
   .project, .entry, .skills { grid-template-columns: 1fr; }
   .hero { min-height: auto; padding: 72px 0; }
 }
+
+/* Compact project cards and sub-headings */
+.project.compact { grid-template-columns: 1fr; }
+.points { margin: 8px 0 0 18px; color: var(--muted); font-size: .95rem; }
+.points li { margin-bottom: 4px; }
+.sub-title { margin-top: 56px; }
