@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distillation Column Designer | Jesse Igberase</title>
+  <meta name="description" content="Browser tool for binary distillation design: VLE, McCabe–Thiele stepping, minimum reflux, Fenske, Gilliland and feed-stage location, validated against textbook results.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="distill.css">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../#projects" class="back">← Portfolio</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐ <span>Dark</span></button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="kicker">Engineering design tool · Separation processes</p>
+      <h1>Distillation Column Designer</h1>
+      <p class="lead">Design a binary distillation column in the browser. Pick a mixture, set the feed and
+        product specs, and the tool steps off equilibrium stages with McCabe–Thiele, finds the minimum
+        reflux and minimum stages, locates the optimal feed stage, and compares everything against the
+        Fenske–Underwood–Gilliland shortcut method. Everything recalculates as you type.</p>
+    </section>
+
+    <div class="workspace">
+      <!-- Inputs -->
+      <form id="inputs" class="panel inputs" autocomplete="off" onsubmit="return false">
+        <h2 class="panel-title">Specification</h2>
+
+        <label class="field"><span>Mixture</span>
+          <select id="system"></select>
+        </label>
+        <div class="row2">
+          <label class="field" id="alpha-field"><span>Relative volatility α</span>
+            <input id="alpha" type="number" step="0.05" min="1.01" value="2.5">
+          </label>
+          <label class="field" id="p-field"><span>Pressure (kPa)</span>
+            <input id="P" type="number" step="1" min="5" value="101.325">
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Compositions (mole fraction light key)</legend>
+          <div class="row3">
+            <label class="field"><span>Feed x<sub>F</sub></span><input id="xF" type="number" step="0.01" min="0" max="1" value="0.45"></label>
+            <label class="field"><span>Distillate x<sub>D</sub></span><input id="xD" type="number" step="0.01" min="0" max="1" value="0.95"></label>
+            <label class="field"><span>Bottoms x<sub>B</sub></span><input id="xB" type="number" step="0.01" min="0" max="1" value="0.05"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Feed thermal condition</legend>
+          <div class="row2">
+            <label class="field"><span>Preset</span>
+              <select id="qpreset">
+                <option value="1">Saturated liquid (q = 1)</option>
+                <option value="0">Saturated vapour (q = 0)</option>
+                <option value="0.5">Half vaporised (q = 0.5)</option>
+                <option value="custom">Custom q</option>
+              </select>
+            </label>
+            <label class="field"><span>q</span><input id="q" type="number" step="0.05" value="1"></label>
+          </div>
+          <p class="hint">q &gt; 1 is subcooled liquid, q &lt; 0 superheated vapour.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Reflux</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="rmode" value="ratio" checked> R / R<sub>min</sub></label>
+            <label><input type="radio" name="rmode" value="absolute"> Absolute R</label>
+          </div>
+          <div id="ratio-wrap">
+            <label class="field"><span>R / R<sub>min</sub> = <output id="ratio-out">1.50</output></span>
+              <input id="ratio" type="range" min="1.02" max="4" step="0.01" value="1.5">
+            </label>
+          </div>
+          <div id="abs-wrap" hidden>
+            <label class="field"><span>Reflux ratio R = L/D</span><input id="R" type="number" step="0.1" min="0" value="3"></label>
+          </div>
+        </fieldset>
+
+        <div class="row2">
+          <label class="field"><span>Feed rate (kmol/h)</span><input id="F" type="number" step="10" min="0" value="100"></label>
+          <label class="field"><span>Tray efficiency E<sub>O</sub> (%)</span><input id="eff" type="number" step="5" min="10" max="100" value="70"></label>
+        </div>
+
+        <button type="button" id="load-example" class="btn-ghost">Load textbook example</button>
+      </form>
+
+      <!-- Results -->
+      <div class="results">
+        <div id="messages"></div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="panel">
+          <div class="chart-head">
+            <h2 class="panel-title">McCabe–Thiele diagram</h2>
+            <div class="seg small" id="zoom" role="radiogroup" aria-label="Zoom">
+              <label><input type="radio" name="zoom" value="full" checked> Full</label>
+              <label><input type="radio" name="zoom" value="top"> Distillate end</label>
+              <label><input type="radio" name="zoom" value="bottom"> Bottoms end</label>
+            </div>
+          </div>
+          <div class="legend" id="mt-legend"></div>
+          <div class="chart" id="mt-chart"></div>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2 class="panel-title">Stages vs reflux ratio</h2>
+        <p class="caption">Theoretical stages (incl. reboiler) from McCabe–Thiele stepping and from the Gilliland
+          correlation, as reflux is raised above the minimum. The dot is the current design.</p>
+        <div class="legend" id="sw-legend"></div>
+        <div class="chart" id="sweep-chart"></div>
+      </div>
+      <div class="panel" id="txy-panel">
+        <h2 class="panel-title">T–x–y diagram</h2>
+        <p class="caption">Bubble- and dew-point curves at the column pressure, with the top, feed and bottom
+          temperatures marked.</p>
+        <div class="legend" id="txy-legend"></div>
+        <div class="chart" id="txy-chart"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2 class="panel-title">Flows and duties</h2>
+        <table class="data" id="flows"></table>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">Shortcut method (FUG)</h2>
+        <table class="data" id="shortcut"></table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">Stage-by-stage compositions</h2>
+      <p class="caption">Stage 1 is the top tray (total condenser above it). The last stage is the partial reboiler.</p>
+      <div class="table-scroll"><table class="data" id="stage-table"></table></div>
+    </div>
+
+    <section class="panel method">
+      <h2 class="panel-title">Method</h2>
+      <div class="cols">
+        <div>
+          <h3>Vapour–liquid equilibrium</h3>
+          <p>Ideal pairs use Raoult's law with Antoine vapour pressures. Alcohol–water pairs use modified
+            Raoult's law, <i>y<sub>i</sub>P = x<sub>i</sub>γ<sub>i</sub>P<sub>i</sub><sup>sat</sup></i>, with van Laar
+            activity coefficients, so the curve bends toward the azeotrope. Each point is a bubble-point
+            calculation solved for temperature.</p>
+          <h3>McCabe–Thiele</h3>
+          <p>Constant molar overflow. Stages are stepped from the top, switching from the rectifying to the
+            stripping line at the first stage past the operating-line intersection, which is the optimal
+            feed stage. The last partial step is counted as a fraction.</p>
+        </div>
+        <div>
+          <h3>Minimum reflux</h3>
+          <p>Found two ways. The pinch method searches for the lowest R at which both operating lines stay
+            on or below the equilibrium curve, so it catches tangent pinches in non-ideal systems. Underwood's
+            equation uses the geometric-mean α and is exact only for constant α.</p>
+          <h3>Shortcut checks</h3>
+          <p>Fenske gives minimum stages at total reflux, Gilliland (Eduljee form) gives stages at the chosen R,
+            and Kirkbride splits them above and below the feed. Actual trays = (N − 1) / E<sub>O</sub>, since the
+            reboiler acts as one ideal stage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="validation">
+      <h2 class="panel-title">Validation</h2>
+      <p class="caption">These checks run live in your browser on every page load, using the same code as the
+        designer above.</p>
+      <div id="validation-body"></div>
+    </section>
+
+    <footer class="footer">© <span id="year"></span> Jesse Igberase · <a href="../">Back to portfolio</a></footer>
+  </main>
+
+  <script src="distill-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
