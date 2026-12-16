@@ -1,0 +1,164 @@
+[
+ {
+  "item": 1,
+  "key": "ts_front",
+  "name": "Tubesheet, stationary (front)",
+  "qty": 1,
+  "desc": "Tubesheet 597 OD x 22 thk, 180 holes, SA-516-70",
+  "unit_mass_kg": 37.64,
+  "total_mass_kg": 37.6
+ },
+ {
+  "item": 2,
+  "key": "ts_rear",
+  "name": "Tubesheet, rear",
+  "qty": 1,
+  "desc": "Tubesheet 597 OD x 22 thk, 180 holes, SA-516-70",
+  "unit_mass_kg": 37.69,
+  "total_mass_kg": 37.7
+ },
+ {
+  "item": 3,
+  "key": "shell",
+  "name": "Shell",
+  "qty": 1,
+  "desc": "NPS 16 STD pipe, 406.4 OD x 9.53 wall, SA-106 Gr B",
+  "unit_mass_kg": 336.38,
+  "total_mass_kg": 336.4
+ },
+ {
+  "item": 4,
+  "key": "noz_shell_in",
+  "name": "Nozzle N1, shell inlet",
+  "qty": 1,
+  "desc": "NPS 3 Sch 40 + Cl.150 WN RF flange (methanol in)",
+  "unit_mass_kg": 6.88,
+  "total_mass_kg": 6.9
+ },
+ {
+  "item": 5,
+  "key": "noz_shell_out",
+  "name": "Nozzle N2, shell outlet",
+  "qty": 1,
+  "desc": "NPS 3 Sch 40 + Cl.150 WN RF flange (methanol out)",
+  "unit_mass_kg": 6.88,
+  "total_mass_kg": 6.9
+ },
+ {
+  "item": 6,
+  "key": "tube",
+  "name": "Tube",
+  "qty": 180,
+  "desc": "19.05 OD x 2.11 wall (14 BWG) x 3658 long, Admiralty brass SB-111",
+  "unit_mass_kg": 3.5,
+  "total_mass_kg": 630.7
+ },
+ {
+  "item": 7,
+  "key": "baffle",
+  "name": "Baffle, segmental 25 % cut",
+  "qty": 21,
+  "desc": "384.1 OD x 6.0 thk, horizontal cut, SA-516-70",
+  "unit_mass_kg": 2.27,
+  "total_mass_kg": 47.7
+ },
+ {
+  "item": 8,
+  "key": "tierod",
+  "name": "Tie rod with spacers",
+  "qty": 8,
+  "desc": "9.5 dia tie rod + 16 OD spacer tube",
+  "unit_mass_kg": 4.81,
+  "total_mass_kg": 38.5
+ },
+ {
+  "item": 9,
+  "key": "bonnet_front",
+  "name": "Front bonnet (channel)",
+  "qty": 1,
+  "desc": "NPS 16 barrel + 2:1 ellipsoidal head + Cl.150 body flange",
+  "unit_mass_kg": 99.07,
+  "total_mass_kg": 99.1
+ },
+ {
+  "item": 10,
+  "key": "partition",
+  "name": "Pass partition plate",
+  "qty": 1,
+  "desc": "9.5 thk, 2-pass, SA-516-70",
+  "unit_mass_kg": 13.74,
+  "total_mass_kg": 13.7
+ },
+ {
+  "item": 11,
+  "key": "noz_tube_in",
+  "name": "Nozzle N3, tube inlet",
+  "qty": 1,
+  "desc": "NPS 6 Sch 40 + Cl.150 WN RF flange (cooling water in)",
+  "unit_mass_kg": 14.97,
+  "total_mass_kg": 15.0
+ },
+ {
+  "item": 12,
+  "key": "noz_tube_out",
+  "name": "Nozzle N4, tube outlet",
+  "qty": 1,
+  "desc": "NPS 6 Sch 40 + Cl.150 WN RF flange (cooling water out)",
+  "unit_mass_kg": 14.97,
+  "total_mass_kg": 15.0
+ },
+ {
+  "item": 13,
+  "key": "bonnet_rear",
+  "name": "Rear bonnet",
+  "qty": 1,
+  "desc": "NPS 16 barrel + 2:1 ellipsoidal head + Cl.150 body flange",
+  "unit_mass_kg": 78.65,
+  "total_mass_kg": 78.7
+ },
+ {
+  "item": 14,
+  "key": "gasket_front",
+  "name": "Gasket, front (with pass rib)",
+  "qty": 1,
+  "desc": "3 thk spiral-wound / CAF, with partition rib",
+  "unit_mass_kg": 0.35,
+  "total_mass_kg": 0.3
+ },
+ {
+  "item": 15,
+  "key": "gasket_rear",
+  "name": "Gasket, rear",
+  "qty": 1,
+  "desc": "3 thk spiral-wound / CAF",
+  "unit_mass_kg": 0.33,
+  "total_mass_kg": 0.3
+ },
+ {
+  "item": 16,
+  "key": "stud",
+  "name": "Stud bolt with 2 heavy hex nuts",
+  "qty": 32,
+  "desc": "25.4 dia x 128 long, SA-193 B7 / SA-194 2H",
+  "unit_mass_kg": 0.9,
+  "total_mass_kg": 28.7
+ },
+ {
+  "item": 17,
+  "key": "saddle_fixed",
+  "name": "Saddle, fixed",
+  "qty": 1,
+  "desc": "Welded saddle, 120 deg contact, 8 wear plate, CL height 650",
+  "unit_mass_kg": 46.29,
+  "total_mass_kg": 46.3
+ },
+ {
+  "item": 18,
+  "key": "saddle_sliding",
+  "name": "Saddle, sliding (slotted)",
+  "qty": 1,
+  "desc": "As fixed saddle, slotted anchor holes for thermal growth",
+  "unit_mass_kg": 46.06,
+  "total_mass_kg": 46.1
+ }
+]

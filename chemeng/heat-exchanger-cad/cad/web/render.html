@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><style>html,body{margin:0;background:transparent}#v{width:1600px;height:1000px}</style></head>
+<body><div id="v"></div><script type="module">
+import './hx-viewer.js';
+const q=new URLSearchParams(location.search);
+const v=await window.HXViewer.createViewer(document.getElementById('v'),{capture:true,pixelRatio:1});
+v.setMode(q.get('mode')||'all'); v.setCutaway(q.get('cut')==='1'); v.setView(q.get('view')||'iso', +(q.get('zoom')||1), q.has('tx')?+q.get('tx'):null);
+setTimeout(()=>{window.READY=true},800);
+</script></body></html>

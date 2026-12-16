@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shell-and-Tube Heat Exchanger CAD | Jesse Igberase</title>
+  <meta name="description" content="Fully parametric TEMA BEM shell-and-tube heat exchanger: thermal sizing (Kern, Gnielinski), ASME/TEMA mechanical checks, scripted FreeCAD model, STEP export, GA drawing with BOM and an interactive 3D viewer.">
+  <meta property="og:image" content="img/preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hx.css">
+  <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../#projects" class="back">← Portfolio</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐ <span>Dark</span></button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="kicker">CAD &amp; equipment design · Heat transfer</p>
+      <h1>Shell-and-Tube Heat Exchanger, designed and modelled from a duty</h1>
+      <p class="lead">A 781 kW methanol product cooler, taken from process duty to a fabrication-style
+        general arrangement. A Python sizing script does the thermal and mechanical design, and its output drives a
+        fully parametric FreeCAD model: shell, 180-tube bundle, fixed tubesheets, baffles, tie rods, bonnets with
+        pass partition, flanged nozzles and saddles. Change the process basis, re-run, and the model, STEP file, drawing
+        and BOM all regenerate to match.</p>
+      <ul class="chips"><li>TEMA BEM 15-144</li><li>Kern method</li><li>LMTD / F-correction</li>
+        <li>ASME VIII-1 UG-27</li><li>TEMA RCB-7</li><li>FreeCAD Python</li><li>STEP AP214</li></ul>
+    </section>
+
+    <section id="model">
+      <h2>Interactive model</h2>
+      <div class="viewer-wrap">
+        <div id="viewer"></div>
+        <div class="vload" id="vload">Loading 3D model (3.5 MB)…</div>
+        <div class="vhint">Drag to orbit · scroll to zoom · hover for part names</div>
+        <div class="vlabel" id="vlabel"></div>
+        <div class="vbar">
+          <div class="vgroup" id="modes">
+            <button data-mode="all" class="on">Assembly</button>
+            <button data-mode="cut">Cutaway</button>
+            <button data-mode="bundle">Tube bundle</button>
+          </div>
+          <div class="vgroup" id="views">
+            <button data-view="iso" class="on">Iso</button>
+            <button data-view="side">Side</button>
+            <button data-view="end">End</button>
+            <button data-view="top">Top</button>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">781<small>kW</small></div><div class="lbl">Duty, methanol 95 → 40 °C</div></div>
+        <div class="stat"><div class="num">811<small>W/m²K</small></div><div class="lbl">Overall U, fouled (calculated, not assumed)</div></div>
+        <div class="stat"><div class="num">38.9<small>m²</small></div><div class="lbl">Installed area, 17 % over required</div></div>
+        <div class="stat"><div class="num">180</div><div class="lbl">Tubes, 19.05 mm OD × 3.66 m, 2 passes</div></div>
+        <div class="stat"><div class="num">1.5<small>t</small></div><div class="lbl">Dry mass from the solid model</div></div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>How the design drives the model</h2>
+      <div class="pipeline">
+        <div class="step"><h4>Size</h4><p><code>sizing.py</code> takes the duty and fluid properties, picks the shell and tube count, and
+          iterates until the calculated U matches the assumed U.</p></div>
+        <div class="step"><h4>Check</h4><p>Pressure drops, velocities, shell and head thickness (ASME), tubesheet thickness (TEMA),
+          nozzle sizing, impingement and thermal expansion.</p></div>
+        <div class="step"><h4>Model</h4><p><code>build_model.py</code> reads <code>design.json</code> and builds every part as a solid in
+          FreeCAD, headless, then exports FCStd, STEP and a web mesh.</p></div>
+        <div class="step"><h4>Document</h4><p><code>make_drawing.py</code> projects the solids into views and lays out an A2 GA
+          drawing with dimensions, nozzle schedule, design data and BOM.</p></div>
+      </div>
+    </section>
+
+    <section id="basis">
+      <h2>Design basis</h2>
+      <div class="grid2">
+        <div class="panel table-scroll">
+          <table>
+            <tr><th></th><th>Shell side</th><th>Tube side</th></tr>
+            <tr><td>Fluid</td><td>Methanol</td><td>Cooling water</td></tr>
+            <tr><td>Flow</td><td>18,000 kg/h</td><td>67,263 kg/h</td></tr>
+            <tr><td>Temperature in / out</td><td>95 / 40 °C</td><td>25 / 35 °C</td></tr>
+            <tr><td>Fouling resistance</td><td>0.0002 m²K/W</td><td>0.0002 m²K/W</td></tr>
+            <tr><td>Design pressure / temp.</td><td>10 barg / 120 °C</td><td>10 barg / 120 °C</td></tr>
+            <tr><td>Material</td><td>Carbon steel, 3 mm CA</td><td>Admiralty brass tubes</td></tr>
+          </table>
+        </div>
+        <div class="panel">
+          <p>Cooling water goes on the tube side because it is the dirtier fluid, and tubes can be cleaned
+            by rodding through the bonnets. Methanol runs on the shell side across 21 segmental baffles.</p>
+          <p>A fixed-tubesheet (TEMA <b>BEM</b>) layout is the cheapest construction and suits a clean shell-side fluid
+            with a small metal temperature difference. Two tube passes keep the water velocity above 1 m/s,
+            which limits fouling. The cost is a 1-2 temperature cross, handled by the F-correction factor
+            (F<sub>t</sub> = 0.895).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="thermal">
+      <h2>Thermal design</h2>
+      <div class="grid2">
+        <div class="panel table-scroll">
+          <table>
+            <tr><th>Quantity</th><th class="n">Value</th></tr>
+            <tr><td>Duty Q = ṁ c<sub>p</sub> ΔT</td><td class="n">781.0 kW</td></tr>
+            <tr><td>LMTD (counter-current)</td><td class="n">32.46 K</td></tr>
+            <tr><td>R, P → F<sub>t</sub> (1 shell, 2 tube passes)</td><td class="n">5.50, 0.143 → 0.895</td></tr>
+            <tr><td>Tube side h<sub>i</sub> (Gnielinski), Re = 23,148</td><td class="n">6,246 W/m²K</td></tr>
+            <tr><td>Shell side h<sub>o</sub> (Kern), Re = 16,573</td><td class="n">1,819 W/m²K</td></tr>
+            <tr><td>Overall U (fouled, OD basis)</td><td class="n">811 W/m²K</td></tr>
+            <tr><td>Area required / installed</td><td class="n">33.2 / 38.9 m²</td></tr>
+            <tr><td>Tube / shell velocity</td><td class="n">1.21 / 0.56 m/s</td></tr>
+            <tr><td>Pressure drop tube / shell (limit 70)</td><td class="n">13.4 / 26.7 kPa</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="panel table-scroll">
+            <h3 style="margin-top:0">Where the resistance is</h3>
+            <table>
+              <tr><th>Resistance</th><th class="n">×10⁻⁴ m²K/W</th><th class="n">Share</th><th></th></tr>
+              <tr><td>Shell film</td><td class="n">5.50</td><td class="n">45 %</td><td class="barcell"><div class="bar" style="width:100%"></div></td></tr>
+<tr><td>Shell fouling</td><td class="n">2.00</td><td class="n">16 %</td><td class="barcell"><div class="bar" style="width:36%"></div></td></tr>
+<tr><td>Tube wall</td><td class="n">0.21</td><td class="n">2 %</td><td class="barcell"><div class="bar" style="width:4%"></div></td></tr>
+<tr><td>Tube fouling</td><td class="n">2.57</td><td class="n">21 %</td><td class="barcell"><div class="bar" style="width:47%"></div></td></tr>
+<tr><td>Tube film</td><td class="n">2.06</td><td class="n">17 %</td><td class="barcell"><div class="bar" style="width:37%"></div></td></tr>
+            </table>
+            <p class="muted" style="margin-top:10px;font-size:.86rem">The shell-side film controls the design. Closer baffle
+              spacing would raise h<sub>o</sub>, but it costs shell-side pressure drop.</p>
+          </div>
+          <div class="panel table-scroll" style="margin-top:16px">
+            <h3 style="margin-top:0">Converging on U</h3>
+            <table>
+              <tr><th class="n">Iter</th><th class="n">U assumed</th><th class="n">U calculated</th><th class="n">Shell</th><th class="n">Tubes</th></tr>
+              <tr><td class="n">1</td><td class="n">600</td><td class="n">730</td><td class="n">NPS 18</td><td class="n">238</td></tr>
+<tr><td class="n">2</td><td class="n">665</td><td class="n">730</td><td class="n">NPS 18</td><td class="n">238</td></tr>
+<tr><td class="n">3</td><td class="n">697</td><td class="n">810</td><td class="n">NPS 16</td><td class="n">180</td></tr>
+<tr><td class="n">4</td><td class="n">754</td><td class="n">810</td><td class="n">NPS 16</td><td class="n">180</td></tr>
+<tr><td class="n">5</td><td class="n">782</td><td class="n">810</td><td class="n">NPS 16</td><td class="n">180</td></tr>
+<tr><td class="n">6</td><td class="n">796</td><td class="n">810</td><td class="n">NPS 16</td><td class="n">180</td></tr>
+<tr><td class="n">7</td><td class="n">804</td><td class="n">810</td><td class="n">NPS 16</td><td class="n">180</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanical">
+      <h2>Mechanical checks</h2>
+      <div class="panel table-scroll">
+        <table>
+          <tr><th>Check</th><th>Basis</th><th class="n">Required</th><th class="n">Provided</th><th></th></tr>
+          <tr><td>Shell wall</td><td>ASME VIII-1 UG-27, SA-106 B, incl. CA and 12.5 % mill tolerance</td><td class="n">5.3 mm</td><td class="n">9.53 mm (STD)</td><td class="ok">OK</td></tr>
+          <tr><td>2:1 ellipsoidal heads</td><td>ASME VIII-1 UG-32(d), incl. CA</td><td class="n">4.4 mm</td><td class="n">9.53 mm</td><td class="ok">OK</td></tr>
+          <tr><td>Tubesheet</td><td>TEMA RCB-7.132 bending, η = 0.420, plus CA; ≥ tube OD</td><td class="n">20.0 mm</td><td class="n">22 mm</td><td class="ok">OK</td></tr>
+          <tr><td>Shell inlet impingement</td><td>TEMA RCB-4.6, ρv² limit 2230 kg/m·s²</td><td class="n">1466</td><td class="n">No plate needed</td><td class="ok">OK</td></tr>
+          <tr><td>Differential expansion</td><td>Tube metal 38 °C (brass) vs shell 68 °C (CS)</td><td class="n" colspan="2">-0.72 mm over the tube length</td><td class="muted">Small</td></tr>
+          <tr><td>Nozzle velocity</td><td>Liquids ≤ 2 m/s</td><td class="n">N1/N2 1.40, N3/N4 1.01 m/s</td><td class="n">3" / 6" Cl.150</td><td class="ok">OK</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="renders">
+      <h2>Renders</h2>
+      <div class="gallery">
+        <figure><img src="img/iso.png" alt="Isometric view of the assembled heat exchanger" loading="lazy"><figcaption>Assembly: teal carbon-steel shell and bonnets, Class 150 flanged nozzles, fixed and sliding saddles.</figcaption></figure>
+        <figure><img src="img/cutaway.png" alt="Cutaway showing the tube bundle and baffles" loading="lazy"><figcaption>Cutaway through the vertical centre plane: 180 brass tubes, 21 baffles with alternating windows.</figcaption></figure>
+        <figure><img src="img/channel.png" alt="Close-up of the front bonnet with pass partition" loading="lazy"><figcaption>Front bonnet: the pass-partition plate splits water into pass 1 (bottom) and pass 2 (top).</figcaption></figure>
+        <figure><img src="img/bundle.png" alt="Tube bundle with tubesheets, baffles and tie rods" loading="lazy"><figcaption>Tube bundle with both tubesheets, baffles and 8 tie rods with spacers.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="drawing">
+      <h2>General arrangement drawing</h2>
+      <a class="drawing" href="files/ga_drawing.pdf" target="_blank" rel="noopener"><img src="img/drawing.png" alt="A2 general arrangement drawing with elevation, section, end view, tubesheet layout, nozzle schedule and bill of materials" loading="lazy"></a>
+      <p class="muted" style="margin-top:10px;font-size:.86rem">A2 sheet, third-angle projection. Every view is a hidden-line projection of the
+        3D solids, so the drawing can't drift from the model. Click to open the PDF.</p>
+    </section>
+
+    <section id="bom">
+      <h2>Bill of materials</h2>
+      <div class="panel table-scroll">
+        <table>
+          <tr><th class="n">Item</th><th class="n">Qty</th><th>Part</th><th>Description / material</th><th class="n">kg</th></tr>
+          <tr><td class="n">1</td><td class="n">1</td><td>Tubesheet, stationary (front)</td><td class="muted">Tubesheet 597 OD x 22 thk, 180 holes, SA-516-70</td><td class="n">38</td></tr>
+<tr><td class="n">2</td><td class="n">1</td><td>Tubesheet, rear</td><td class="muted">Tubesheet 597 OD x 22 thk, 180 holes, SA-516-70</td><td class="n">38</td></tr>
+<tr><td class="n">3</td><td class="n">1</td><td>Shell</td><td class="muted">NPS 16 STD pipe, 406.4 OD x 9.53 wall, SA-106 Gr B</td><td class="n">336</td></tr>
+<tr><td class="n">4</td><td class="n">1</td><td>Nozzle N1, shell inlet</td><td class="muted">NPS 3 Sch 40 + Cl.150 WN RF flange (methanol in)</td><td class="n">7</td></tr>
+<tr><td class="n">5</td><td class="n">1</td><td>Nozzle N2, shell outlet</td><td class="muted">NPS 3 Sch 40 + Cl.150 WN RF flange (methanol out)</td><td class="n">7</td></tr>
+<tr><td class="n">6</td><td class="n">180</td><td>Tube</td><td class="muted">19.05 OD x 2.11 wall (14 BWG) x 3658 long, Admiralty brass SB-111</td><td class="n">631</td></tr>
+<tr><td class="n">7</td><td class="n">21</td><td>Baffle, segmental 25 % cut</td><td class="muted">384.1 OD x 6.0 thk, horizontal cut, SA-516-70</td><td class="n">48</td></tr>
+<tr><td class="n">8</td><td class="n">8</td><td>Tie rod with spacers</td><td class="muted">9.5 dia tie rod + 16 OD spacer tube</td><td class="n">38</td></tr>
+<tr><td class="n">9</td><td class="n">1</td><td>Front bonnet (channel)</td><td class="muted">NPS 16 barrel + 2:1 ellipsoidal head + Cl.150 body flange</td><td class="n">99</td></tr>
+<tr><td class="n">10</td><td class="n">1</td><td>Pass partition plate</td><td class="muted">9.5 thk, 2-pass, SA-516-70</td><td class="n">14</td></tr>
+<tr><td class="n">11</td><td class="n">1</td><td>Nozzle N3, tube inlet</td><td class="muted">NPS 6 Sch 40 + Cl.150 WN RF flange (cooling water in)</td><td class="n">15</td></tr>
+<tr><td class="n">12</td><td class="n">1</td><td>Nozzle N4, tube outlet</td><td class="muted">NPS 6 Sch 40 + Cl.150 WN RF flange (cooling water out)</td><td class="n">15</td></tr>
+<tr><td class="n">13</td><td class="n">1</td><td>Rear bonnet</td><td class="muted">NPS 16 barrel + 2:1 ellipsoidal head + Cl.150 body flange</td><td class="n">79</td></tr>
+<tr><td class="n">14</td><td class="n">1</td><td>Gasket, front (with pass rib)</td><td class="muted">3 thk spiral-wound / CAF, with partition rib</td><td class="n">0</td></tr>
+<tr><td class="n">15</td><td class="n">1</td><td>Gasket, rear</td><td class="muted">3 thk spiral-wound / CAF</td><td class="n">0</td></tr>
+<tr><td class="n">16</td><td class="n">32</td><td>Stud bolt with 2 heavy hex nuts</td><td class="muted">25.4 dia x 128 long, SA-193 B7 / SA-194 2H</td><td class="n">29</td></tr>
+<tr><td class="n">17</td><td class="n">1</td><td>Saddle, fixed</td><td class="muted">Welded saddle, 120 deg contact, 8 wear plate, CL height 650</td><td class="n">46</td></tr>
+<tr><td class="n">18</td><td class="n">1</td><td>Saddle, sliding (slotted)</td><td class="muted">As fixed saddle, slotted anchor holes for thermal growth</td><td class="n">46</td></tr>
+          <tr><td></td><td></td><td><b>Total (dry)</b></td><td></td><td class="n"><b>1,486</b></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="files">
+      <h2>Files</h2>
+      <div class="downloads">
+        <a class="dl" href="files/heat_exchanger_step.zip" download><b>STEP model (zip)</b><span>AP214, opens in SolidWorks, Inventor, Fusion · 1.8 MB</span></a>
+        <a class="dl" href="files/heat_exchanger.FCStd" download><b>FreeCAD document</b><span>One object per part, grouped · 1.2 MB</span></a>
+        <a class="dl" href="files/ga_drawing.pdf" target="_blank" rel="noopener"><b>GA drawing (PDF)</b><span>A2 vector · 99 kB</span></a>
+        <a class="dl" href="files/ga_drawing.svg" target="_blank" rel="noopener"><b>GA drawing (SVG)</b><span>Editable vector · 262 kB</span></a>
+        <a class="dl" href="cad/sizing.py" target="_blank" rel="noopener"><b>sizing.py</b><span>Thermal + mechanical design, plain Python</span></a>
+        <a class="dl" href="cad/build_model.py" target="_blank" rel="noopener"><b>build_model.py</b><span>Parametric FreeCAD model + exports</span></a>
+        <a class="dl" href="cad/make_drawing.py" target="_blank" rel="noopener"><b>make_drawing.py</b><span>Projected views, dimensions, BOM sheet</span></a>
+        <a class="dl" href="files/design.json" target="_blank" rel="noopener"><b>design.json</b><span>Every number the model is built from</span></a>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Assumptions and limits</h2>
+      <ul class="list">
+        <li>Constant fluid properties at mean temperature and no wall-viscosity correction. The Kern method is a hand-calc
+          method; a Bell-Delaware or HTRI rating would account for leakage and bypass streams and would give a lower h<sub>o</sub>.</li>
+        <li>The shell-side friction factor is a power-law fit to the published chart for 25 % cut baffles.</li>
+        <li>The tubesheet uses the simplified TEMA bending formula. A full fixed-tubesheet analysis (ASME UHX-13) would
+          confirm the expansion-joint decision.</li>
+        <li>Flanges use nominal ASME B16.5 Class 150 dimensions. Welds, raised faces, thread detail, vents and drains, and
+          nameplate are not modelled.</li>
+        <li>This is a portfolio design study, not a fabrication drawing.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">© <span id="year"></span> Jesse Igberase · <a href="../">Back to portfolio</a></footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const tbtn = document.getElementById('theme-toggle');
+    const setLabel = () => tbtn.querySelector('span').textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+    setLabel();
+    tbtn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light'); setLabel();
+    });
+  </script>
+  <script type="module">
+    import './hx-viewer.js';
+    const el = document.getElementById('viewer'), label = document.getElementById('vlabel');
+    try {
+      const v = await window.HXViewer.createViewer(el, {
+        url: 'model/heat_exchanger.glb',
+        onHover: (name, e) => {
+          if (!name) { label.style.display = 'none'; return; }
+          const r = el.getBoundingClientRect();
+          label.textContent = name; label.style.display = 'block';
+          label.style.left = (e.clientX - r.left) + 'px'; label.style.top = (e.clientY - r.top) + 'px';
+        },
+      });
+      document.getElementById('vload').remove();
+      const pick = (group, btn) => { group.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn)); };
+      const modes = document.getElementById('modes'), views = document.getElementById('views');
+      modes.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return; pick(modes, b);
+        const m = b.dataset.mode; v.setMode(m === 'bundle' ? 'bundle' : 'all'); v.setCutaway(m === 'cut');
+      });
+      views.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return; pick(views, b);
+        v.setView(b.dataset.view, b.dataset.view === 'end' ? 2.2 : 1.15);
+      });
+      v.setView('iso', 1.15);
+    } catch (err) {
+      document.getElementById('vload').textContent = '3D viewer needs WebGL. See the renders below.';
+      console.error(err);
+    }
+  </script>
+</body>
+</html>
