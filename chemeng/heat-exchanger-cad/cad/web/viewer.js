@@ -33,7 +33,8 @@ export async function createViewer(container, opts = {}) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
 
-  const gltf = await new GLTFLoader().loadAsync(opts.url || 'model/heat_exchanger.glb');
+  const loader = new GLTFLoader();
+  const gltf = opts.buffer ? await loader.parseAsync(opts.buffer, '') : await loader.loadAsync(opts.url || 'model/heat_exchanger.glb');
   const model = gltf.scene;
   scene.add(model);
 
