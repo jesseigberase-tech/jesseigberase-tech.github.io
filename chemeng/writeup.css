@@ -1,0 +1,90 @@
+/* Shared styles for project write-up pages (loaded after style.css) */
+.writeup main { max-width: 860px; }
+.writeup .hero { min-height: auto; padding: 72px 0 40px; }
+.writeup .hero h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.02; }
+.back { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; display: inline-block; margin-bottom: 28px; }
+
+.prose { color: var(--text); }
+.prose p, .prose li { color: var(--muted); font-size: .98rem; }
+.prose p { margin-bottom: 14px; }
+.prose ul, .prose ol { margin: 0 0 16px 20px; }
+.prose li { margin-bottom: 6px; }
+.prose h3 { font-size: 1.15rem; margin: 30px 0 10px; }
+.prose strong { color: var(--text); }
+.prose code, .eq { font-family: var(--mono); font-size: .86rem; }
+
+.eq {
+  display: block; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 8px; padding: 12px 16px; margin: 10px 0 16px; color: var(--text); overflow-x: auto; white-space: pre;
+}
+
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.glance div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.glance .num { display: block; font-size: 1.45rem; font-weight: 800; color: var(--text); }
+.glance .lbl { font-size: .78rem; color: var(--muted); line-height: 1.35; display: block; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 18px 0 24px; }
+.card figcaption, .caption { font-size: .8rem; color: var(--muted); margin-top: 8px; text-align: center; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 10px 0 20px; }
+table.data th, table.data td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data th { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+table.data td { color: var(--text); }
+table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tfoot td { font-weight: 700; border-bottom: 0; }
+.table-wrap { overflow-x: auto; }
+
+.callout { border-radius: 12px; padding: 16px 18px; margin: 18px 0; border: 1px solid; }
+.callout p, .callout li { color: inherit; }
+.callout strong { color: inherit; }
+.callout.danger { background: #fde8e6; border-color: #f2b8b1; color: #7a1d12; }
+.callout.note { background: #e3f3f4; border-color: #b4dde0; color: #0b4f55; }
+html.dark .callout.danger { background: #2e1714; border-color: #5c2a24; color: #f6c2ba; }
+html.dark .callout.note { background: #11292c; border-color: #1f4b50; color: #a9e3e7; }
+.callout ul { margin: 6px 0 0 18px; }
+
+/* Schematic */
+.schematic { width: 100%; height: auto; font-family: var(--mono); font-size: 11px; }
+.schematic text { fill: var(--muted); }
+.schematic .wall { fill: none; stroke: var(--text); stroke-width: 2; }
+.schematic .liquid { fill: var(--accent); opacity: .16; }
+.schematic .tube { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.schematic .gas { fill: var(--figure); }
+.schematic .elec { fill: none; stroke: #b07a1f; stroke-width: 3; stroke-linecap: round; }
+.schematic .elec-ins { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; opacity: .55; }
+.schematic .wire { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.schematic .psu { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.schematic .bubble { fill: none; stroke: var(--accent); stroke-width: 1; }
+.schematic .strong { fill: var(--text); font-weight: 500; }
+
+/* Charts (extends .chart from style.css) */
+.chart .ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart .reflabel { font-size: 10px; }
+.chart .dots circle { cursor: help; }
+
+/* Calculator */
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.calc label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 10px; }
+.calc input {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-family: var(--mono);
+}
+.calc .out div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+.calc .out b { color: var(--text); font-family: var(--mono); font-weight: 500; }
+
+ol.steps { counter-reset: s; list-style: none; margin-left: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 14px; }
+ol.steps > li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: var(--surface); font-family: var(--mono); font-size: .75rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.refs li { font-size: .85rem; }
+
+@media (max-width: 860px) {
+  .glance { grid-template-columns: 1fr 1fr; }
+  .calc { grid-template-columns: 1fr; }
+}
+.writeup .chart-wrap { align-items: center; }
+.writeup .chart-wrap .chart { max-width: 560px; display: block; }

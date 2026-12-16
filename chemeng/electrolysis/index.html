@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alkaline Electrolysis Cell | Jesse Igberase</title>
+  <meta name="description" content="Design, build and test plan for a small benchtop alkaline water electrolyser: Faraday's law sizing, efficiency, bill of materials, safety and data analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../writeup.css">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+  </script>
+</head>
+<body class="writeup">
+
+  <aside class="rail">
+    <nav id="rail-nav">
+      <a href="#intro" class="active">Overview</a>
+      <a href="#design">Design</a>
+      <a href="#bom">Parts</a>
+      <a href="#safety">Safety</a>
+      <a href="#build">Build</a>
+      <a href="#testing">Testing</a>
+      <a href="#results">Results</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐ <span>Dark</span></button>
+  </aside>
+
+  <main>
+    <!-- Overview -->
+    <section id="intro" class="hero prose">
+      <a class="back" href="../#projects">← Back to portfolio</a>
+      <p class="project-meta">Home benchtop build · Electrochemistry · <span class="status wip">Design complete, build in progress</span></p>
+      <h1>Alkaline Electrolysis Cell</h1>
+      <p class="lead">A small alkaline water electrolyser that splits water into hydrogen and oxygen and collects
+        each gas separately so it can be measured. The aim is to check Faraday's law against real gas volumes,
+        build a polarisation curve, and work out where the cell's energy actually goes.</p>
+      <div class="glance">
+        <div><span class="num">10 wt%</span><span class="lbl">KOH electrolyte<br>(≈1.9 mol/L)</span></div>
+        <div><span class="num">0.1–1 A</span><span class="lbl">Constant current,<br>10 cm² nickel electrodes</span></div>
+        <div><span class="num">7.5 mL/min</span><span class="lbl">H₂ predicted at 1 A<br>(20 °C, 1 atm)</span></div>
+        <div><span class="num">≈ $275</span><span class="lbl">CAD all-in, $100 of it<br>the power supply</span></div>
+      </div>
+    </section>
+
+    <section class="section prose">
+      <h2 class="section-title">Why this project</h2>
+      <p>Alkaline electrolysis is the most established way to make green hydrogen at industrial scale. Real
+        plants use the same chemistry as this cell: nickel electrodes in concentrated potassium hydroxide, with
+        a separator keeping hydrogen and oxygen apart. A benchtop version is a cheap way to practise the core
+        ideas from my courses on real data: material balances (moles of charge in, moles of gas out), energy
+        balances (electrical work against the enthalpy of splitting water), and the gas laws needed to turn a
+        volume reading into moles.</p>
+      <h3>Questions the experiments answer</h3>
+      <ul>
+        <li>How close does the measured gas production come to Faraday's law (the Faradaic efficiency)?</li>
+        <li>Is the H₂ : O₂ volume ratio really 2 : 1, and if not, why?</li>
+        <li>How does cell voltage rise with current, and how much of that is electrode kinetics versus the
+          electrolyte's resistance?</li>
+        <li>How do electrolyte concentration and temperature change the energy needed per kilogram of hydrogen?</li>
+      </ul>
+    </section>
+
+    <!-- Design -->
+    <section id="design" class="section prose">
+      <h2 class="section-title">Cell design</h2>
+      <p>The cell is a <strong>split-collection design</strong>: two inverted 100 mL polypropylene graduated
+        cylinders stand in a bath of electrolyte, with one nickel electrode inside the mouth of each. Hydrogen
+        bubbles up into one cylinder and oxygen into the other, so the gases are never mixed and the volume of
+        each can be read straight off the scale. The cylinders sit about 1 cm off the bottom of the bath so
+        ions (and the insulated electrode leads) can pass underneath.</p>
+
+      <figure class="card">
+        <svg class="schematic" viewBox="0 0 600 330" role="img" aria-label="Schematic: two inverted graduated cylinders in a tub of KOH electrolyte, each with a nickel strip electrode in its mouth, connected to a DC power supply. Hydrogen collects over the negative electrode and oxygen over the positive one, with about twice as much hydrogen.">
+          <!-- bath -->
+          <rect x="62" y="148" width="356" height="140" class="liquid"/>
+          <path d="M60 120 V290 H420 V120" class="wall"/>
+          <!-- H2 cylinder -->
+          <rect x="128" y="20" width="54" height="252" rx="3" class="tube"/>
+          <rect x="130" y="22" width="50" height="248" class="liquid"/>
+          <rect x="130" y="22" width="50" height="96" class="gas"/>
+          <!-- O2 cylinder -->
+          <rect x="298" y="20" width="54" height="252" rx="3" class="tube"/>
+          <rect x="300" y="22" width="50" height="248" class="liquid"/>
+          <rect x="300" y="22" width="50" height="48" class="gas"/>
+          <!-- spacers -->
+          <rect x="126" y="272" width="8" height="16" fill="var(--muted)"/>
+          <rect x="176" y="272" width="8" height="16" fill="var(--muted)"/>
+          <rect x="296" y="272" width="8" height="16" fill="var(--muted)"/>
+          <rect x="346" y="272" width="8" height="16" fill="var(--muted)"/>
+          <!-- electrodes: insulated lead + bare active strip -->
+          <path d="M155 262 V282 H76 V96" class="elec-ins"/>
+          <path d="M155 262 V212" class="elec"/>
+          <path d="M325 262 V282 H404 V96" class="elec-ins"/>
+          <path d="M325 262 V212" class="elec"/>
+          <!-- bubbles -->
+          <circle cx="150" cy="200" r="2.5" class="bubble"/><circle cx="160" cy="185" r="2" class="bubble"/><circle cx="152" cy="168" r="3" class="bubble"/><circle cx="158" cy="148" r="2" class="bubble"/><circle cx="149" cy="132" r="2.5" class="bubble"/>
+          <circle cx="321" cy="198" r="2.5" class="bubble"/><circle cx="330" cy="170" r="2" class="bubble"/><circle cx="323" cy="140" r="2.5" class="bubble"/>
+          <!-- power supply -->
+          <rect x="200" y="30" width="80" height="58" rx="6" class="psu"/>
+          <text x="216" y="45" text-anchor="middle" class="strong">−</text>
+          <text x="264" y="45" text-anchor="middle" class="strong">+</text>
+          <text x="240" y="64" text-anchor="middle" class="strong">DC supply</text>
+          <text x="240" y="79" text-anchor="middle">CC mode</text>
+          <path d="M216 30 V8 H76 V96" class="wire"/>
+          <path d="M264 30 V8 H404 V96" class="wire"/>
+          <!-- labels -->
+          <text x="155" y="74" text-anchor="middle" class="strong">H₂</text>
+          <text x="325" y="50" text-anchor="middle" class="strong">O₂</text>
+          <text x="240" y="232" text-anchor="middle">10 wt% KOH</text>
+          <text x="155" y="306" text-anchor="middle">cathode (−)</text>
+          <text x="325" y="306" text-anchor="middle">anode (+)</text>
+          <text x="432" y="40">Inverted 100 mL</text>
+          <text x="432" y="54">PP graduated</text>
+          <text x="432" y="68">cylinders</text>
+          <text x="432" y="140">Open bath, never</text>
+          <text x="432" y="154">sealed or capped</text>
+          <text x="432" y="214">Bare Ni strip,</text>
+          <text x="432" y="228">5 cm × 1 cm</text>
+          <text x="432" y="242">(10 cm², both faces)</text>
+          <text x="432" y="276">~1 cm spacers</text>
+          <text x="432" y="290">under each rim</text>
+          <path d="M428 220 H335" class="wire" stroke-dasharray="3 3"/>
+        </svg>
+        <figcaption>Cell schematic (not to scale). Leads are insulated with adhesive-lined heat-shrink everywhere except the active 5 cm.</figcaption>
+      </figure>
+
+      <h3>Key design choices</h3>
+      <ul>
+        <li><strong>Electrolyte: 10 wt% KOH in distilled water.</strong> Industrial cells run 25–30 wt%, which
+          conducts slightly better but is much more dangerous to handle at home. 10 wt% (≈1.9 mol/L) still
+          conducts about 0.35–0.4 S/cm at room temperature, roughly two-thirds of the industrial value.
+          Distilled water matters: chloride from tap water or table salt would make chlorine at the anode.</li>
+        <li><strong>Electrodes: pure nickel (99.6% Ni) strip, for both sides.</strong> Nickel is what real alkaline
+          electrolysers use. Stainless steel is fine as a cathode but <em>not</em> as an anode: in hot or
+          concentrated alkali the anode can leach chromium as toxic hexavalent chromate, which turns the
+          electrolyte yellow. Battery "nickel strip" is often nickel-plated steel, so buy strip sold as pure nickel.</li>
+        <li><strong>Size: 10 cm² per electrode and at most 1 A.</strong> That is 100 mA/cm² at full current, in the
+          range real alkaline cells run at, while keeping gas volumes tiny (one 100 mL cylinder of H₂ takes 13 minutes
+          to fill at 1 A).</li>
+        <li><strong>Constant-current operation.</strong> Gas production depends on current, not voltage, so the
+          power supply runs in constant-current mode and cell voltage is the measured response.</li>
+      </ul>
+    </section>
+
+    <section class="section prose">
+      <h2 class="section-title">Sizing calculations</h2>
+
+      <h3>1. Gas production from Faraday's law</h3>
+      <p>Each H₂ molecule needs two electrons at the cathode, and each O₂ molecule releases four at the anode:</p>
+      <span class="eq">Cathode:  2 H₂O + 2e⁻ → H₂ + 2 OH⁻
+Anode:    4 OH⁻ → O₂ + 2 H₂O + 4e⁻
+Overall:  2 H₂O → 2 H₂ + O₂</span>
+      <span class="eq">ṅ(H₂) = I / (2F)        ṅ(O₂) = I / (4F)        F = 96 485 C/mol</span>
+      <p>At 1 A: ṅ(H₂) = 1 / (2 × 96 485) = 5.18 × 10⁻⁶ mol/s = 0.311 mmol/min. With the ideal-gas molar volume at
+        20 °C and 101.3 kPa (RT/P = 24.05 L/mol), that is <strong>7.48 mL/min of H₂ and 3.74 mL/min of O₂</strong>.</p>
+
+      <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th class="n">Current (A)</th><th class="n">j (mA/cm²)</th><th class="n">H₂ (mL/min)</th><th class="n">O₂ (mL/min)</th><th class="n">Time to fill 100 mL H₂</th></tr></thead>
+        <tbody>
+          <tr><td class="n">0.1</td><td class="n">10</td><td class="n">0.75</td><td class="n">0.37</td><td class="n">134 min</td></tr>
+          <tr><td class="n">0.2</td><td class="n">20</td><td class="n">1.50</td><td class="n">0.75</td><td class="n">67 min</td></tr>
+          <tr><td class="n">0.4</td><td class="n">40</td><td class="n">2.99</td><td class="n">1.50</td><td class="n">33 min</td></tr>
+          <tr><td class="n">0.6</td><td class="n">60</td><td class="n">4.49</td><td class="n">2.24</td><td class="n">22 min</td></tr>
+          <tr><td class="n">0.8</td><td class="n">80</td><td class="n">5.98</td><td class="n">2.99</td><td class="n">17 min</td></tr>
+          <tr><td class="n">1.0</td><td class="n">100</td><td class="n">7.48</td><td class="n">3.74</td><td class="n">13 min</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>2. Correcting a measured volume to moles</h3>
+      <p>The gas in each cylinder is not at atmospheric pressure, and it is not dry. Two corrections, each worth about
+        2%, are needed before comparing with Faraday's law:</p>
+      <span class="eq">P(gas) = P(atm) − P(H₂O vapour over KOH) − ρ·g·h
+n = P(gas) · V / (R · T)</span>
+      <ul>
+        <li><strong>Water vapour:</strong> about 2.2 kPa at 20 °C over 10 wt% KOH (a little below pure water's 2.34 kPa).</li>
+        <li><strong>Liquid head:</strong> h is how far the liquid level inside the cylinder sits above the bath level.
+          With ρ ≈ 1.09 g/mL, every 10 cm of head lowers the gas pressure by about 1.07 kPa.</li>
+        <li><strong>Atmospheric pressure</strong> comes from a local weather station reading on the day (station pressure,
+          not the sea-level value).</li>
+      </ul>
+
+      <h3>3. Cell voltage and efficiency</h3>
+      <p>Splitting water needs at least 1.23 V (the Gibbs energy, ΔG°/2F). With no heat supplied from outside, the cell
+        must reach the <strong>thermoneutral voltage of 1.48 V</strong> (the enthalpy, ΔH°/2F, using hydrogen's
+        higher heating value). Anything above that is lost as heat. A real cell needs more because of:</p>
+      <span class="eq">V(cell) = 1.23 V + η(anode) + η(cathode) + I·R(ohmic)</span>
+      <p>Before building, I estimated each term:</p>
+      <ul>
+        <li><strong>Kinetic overpotentials</strong> on smooth nickel: about 0.25 V at 1 mA/cm², rising roughly 0.12 V per
+          tenfold increase in current density (a lumped Tafel slope for both electrodes).</li>
+        <li><strong>Ohmic resistance:</strong> R ≈ L / (κA) with an ion path L ≈ 4.5 cm between the cylinder mouths,
+          κ ≈ 0.35 S/cm and an effective conducting area ≈ 14 cm², giving R ≈ 0.9 Ω.</li>
+      </ul>
+      <span class="eq">Voltage efficiency (HHV) = 1.48 V / V(cell)
+Energy efficiency      = Faradaic efficiency × voltage efficiency
+Specific energy        = 26.6 kWh/kg × V(cell) / Faradaic efficiency</span>
+
+      <figure class="card chart-wrap" style="background: var(--surface)">
+        <svg class="chart" viewBox="0 0 400 300" role="img" aria-label="Predicted polarisation curve: cell voltage rises from about 1.6 V at 0.05 A to 2.64 V at 1 A; the thermoneutral voltage 1.48 V is shown as a dashed line.">
+          <line x1="48" x2="384" y1="217.1" y2="217.1" class="grid"/><text x="40" y="221.1" text-anchor="end">1.6</text>
+          <line x1="48" x2="384" y1="151.4" y2="151.4" class="grid"/><text x="40" y="155.4" text-anchor="end">2.0</text>
+          <line x1="48" x2="384" y1="85.7" y2="85.7" class="grid"/><text x="40" y="89.7" text-anchor="end">2.4</text>
+          <line x1="48" x2="384" y1="20.0" y2="20.0" class="grid"/><text x="40" y="24.0" text-anchor="end">2.8</text>
+          <line x1="48" x2="384" y1="236.9" y2="236.9" class="ref"/><text x="380" y="231.9" text-anchor="end" class="reflabel">1.48 V thermoneutral (100% HHV)</text>
+          <text x="48.0" y="274" text-anchor="middle">0.00</text><text x="132.0" y="274" text-anchor="middle">0.25</text><text x="216.0" y="274" text-anchor="middle">0.50</text><text x="300.0" y="274" text-anchor="middle">0.75</text><text x="384.0" y="274" text-anchor="middle">1.00</text>
+          <text x="216" y="294" text-anchor="middle">Current (A), 10 cm² electrodes</text>
+          <text x="12" y="138" text-anchor="middle" transform="rotate(-90 12 138)">Cell voltage (V)</text>
+          <polyline points="54.7,227.9 61.4,218.9 68.2,212.4 74.9,207.0 81.6,202.0 88.3,197.4 95.0,193.1 101.8,188.9 108.5,184.9 115.2,181.0 121.9,177.1 128.6,173.4 135.4,169.7 142.1,166.0 148.8,162.4 155.5,158.8 162.2,155.3 169.0,151.8 175.7,148.3 182.4,144.8 189.1,141.4 195.8,138.0 202.6,134.6 209.3,131.2 216.0,127.8 222.7,124.4 229.4,121.1 236.2,117.8 242.9,114.4 249.6,111.1 256.3,107.8 263.0,104.5 269.8,101.2 276.5,98.0 283.2,94.7 289.9,91.4 296.6,88.2 303.4,84.9 310.1,81.7 316.8,78.4 323.5,75.2 330.2,72.0 337.0,68.7 343.7,65.5 350.4,62.3 357.1,59.1 363.8,55.9 370.6,52.7 377.3,49.5 384.0,46.3" class="line"/>
+          <g class="dots"><circle cx="81.6" cy="202.0" r="4"><title>0.1 A: 1.69 V, 87% voltage efficiency (HHV)</title></circle><circle cx="115.2" cy="181.0" r="4"><title>0.2 A: 1.82 V, 81% voltage efficiency (HHV)</title></circle><circle cx="182.4" cy="144.8" r="4"><title>0.4 A: 2.04 V, 73% voltage efficiency (HHV)</title></circle><circle cx="249.6" cy="111.1" r="4"><title>0.6 A: 2.25 V, 66% voltage efficiency (HHV)</title></circle><circle cx="316.8" cy="78.4" r="4"><title>0.8 A: 2.44 V, 61% voltage efficiency (HHV)</title></circle><circle cx="384.0" cy="46.3" r="4"><title>1.0 A: 2.64 V, 56% voltage efficiency (HHV)</title></circle></g>
+        </svg>
+        <figcaption>Pre-build prediction, not measured data. The straight-looking upper half shows ohmic loss taking over from electrode kinetics. Hover a point for its efficiency.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th class="n">Current (A)</th><th class="n">Predicted V(cell)</th><th class="n">Voltage eff. (HHV)</th><th class="n">kWh per kg H₂</th><th class="n">Heat released (W)</th></tr></thead>
+        <tbody>
+          <tr><td class="n">0.1</td><td class="n">1.69 V</td><td class="n">87%</td><td class="n">45</td><td class="n">0.02</td></tr>
+          <tr><td class="n">0.2</td><td class="n">1.82 V</td><td class="n">81%</td><td class="n">48</td><td class="n">0.07</td></tr>
+          <tr><td class="n">0.4</td><td class="n">2.04 V</td><td class="n">73%</td><td class="n">54</td><td class="n">0.22</td></tr>
+          <tr><td class="n">0.6</td><td class="n">2.25 V</td><td class="n">66%</td><td class="n">60</td><td class="n">0.46</td></tr>
+          <tr><td class="n">0.8</td><td class="n">2.44 V</td><td class="n">61%</td><td class="n">65</td><td class="n">0.77</td></tr>
+          <tr><td class="n">1.0</td><td class="n">2.64 V</td><td class="n">56%</td><td class="n">70</td><td class="n">1.16</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Two takeaways shaped the design. First, at full current about 40% of the electrical input becomes heat, but that is only
+        about 1 W into 700 mL of electrolyte, so the bath warms by well under 1 °C per 10 minutes and no cooling is needed.
+        Second, the ohmic term is the biggest single loss above 0.5 A, so electrolyte concentration and electrode spacing
+        are the most useful variables to test.</p>
+
+      <h3>4. Making the electrolyte</h3>
+      <span class="eq">700 mL of 10 wt% KOH (ρ ≈ 1.09 g/mL) = 763 g of solution
+KOH needed     = 76.3 g  →  84.8 g of 90% flakes
+Distilled water = 763 − 84.8 ≈ 678 g (678 mL)</span>
+      <p>Dissolving KOH is strongly exothermic (about −57 kJ/mol). Adding all 85 g at once would heat the batch by roughly
+        25 °C, so the flakes go in a few grams at a time into cold water, with the jug standing in a bowl of ice water.</p>
+
+      <h3>Try the numbers</h3>
+      <div class="card calc" id="calc">
+        <div>
+          <label>Current (A)<input type="number" id="c-i" value="0.5" min="0" step="0.05"></label>
+          <label>Run time (min)<input type="number" id="c-t" value="20" min="0" step="1"></label>
+          <label>Measured cell voltage (V)<input type="number" id="c-v" value="2.15" min="0" step="0.01"></label>
+          <label>Electrolyte temperature (°C)<input type="number" id="c-T" value="20" step="0.5"></label>
+          <label>Station pressure (kPa)<input type="number" id="c-p" value="101.3" step="0.1"></label>
+        </div>
+        <div class="out" aria-live="polite">
+          <div>Charge passed <b id="o-q">–</b></div>
+          <div>H₂ predicted (wet, at bath conditions) <b id="o-h2">–</b></div>
+          <div>O₂ predicted <b id="o-o2">–</b></div>
+          <div>Voltage efficiency (HHV) <b id="o-ev">–</b></div>
+          <div>Electrical energy used <b id="o-e">–</b></div>
+          <div>Specific energy <b id="o-se">–</b></div>
+          <div>Heat released <b id="o-heat">–</b></div>
+        </div>
+      </div>
+      <p class="caption">Assumes 100% Faradaic efficiency, ignores liquid head, and uses pure-water vapour pressure scaled by 0.93 for 10 wt% KOH.</p>
+    </section>
+
+    <!-- BOM -->
+    <section id="bom" class="section prose">
+      <h2 class="section-title">Bill of materials</h2>
+      <p>Prices are approximate Canadian retail prices from December 2026 and will vary. Items marked "may own" are common
+        household or student tools.</p>
+      <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Item</th><th>Spec / notes</th><th class="n">Qty</th><th class="n">Approx. CAD</th></tr></thead>
+        <tbody>
+          <tr><td>Potassium hydroxide flakes</td><td>90% KOH, soap-making grade (e.g. Canadian soap suppliers), 500 g</td><td class="n">1</td><td class="n">$10</td></tr>
+          <tr><td>Distilled water</td><td>4 L jug, grocery store</td><td class="n">1</td><td class="n">$2</td></tr>
+          <tr><td>Pure nickel strip</td><td>99.6% Ni, 0.15 × 10 mm, 1–5 m roll; must be sold as pure nickel, not nickel-plated</td><td class="n">1</td><td class="n">$15</td></tr>
+          <tr><td>Graduated cylinders</td><td>100 mL polypropylene (KOH etches glass slowly)</td><td class="n">2</td><td class="n">$15</td></tr>
+          <tr><td>Electrolyte tub</td><td>1.5–2 L polypropylene food container with lid (PP "5" recycling mark)</td><td class="n">1</td><td class="n">$6</td></tr>
+          <tr><td>HDPE storage bottle</td><td>1 L, screw cap, for storing and labelling the electrolyte</td><td class="n">1</td><td class="n">$5</td></tr>
+          <tr><td>Adhesive-lined heat-shrink</td><td>3:1 dual-wall, assorted sizes</td><td class="n">1 kit</td><td class="n">$12</td></tr>
+          <tr><td>Bench DC power supply</td><td>0–30 V, 0–5 A, constant-current mode, 10 mA resolution</td><td class="n">1</td><td class="n">$100</td></tr>
+          <tr><td>Digital multimeter</td><td>To read voltage right at the electrode leads (may own)</td><td class="n">1</td><td class="n">$25</td></tr>
+          <tr><td>Alligator-clip leads</td><td>Insulated, 10-pack</td><td class="n">1</td><td class="n">$10</td></tr>
+          <tr><td>Digital probe thermometer</td><td>Stainless probe, rinse after each use (may own)</td><td class="n">1</td><td class="n">$12</td></tr>
+          <tr><td>Kitchen scale</td><td>0.1 g resolution (may own)</td><td class="n">1</td><td class="n">$20</td></tr>
+          <tr><td>Citric acid + pH strips</td><td>For spills and final neutralisation</td><td class="n">1 each</td><td class="n">$12</td></tr>
+          <tr><td>Chemical splash goggles</td><td>Indirect-vent, CSA Z94.3 / ANSI Z87.1 D3 rated (not safety glasses)</td><td class="n">1</td><td class="n">$15</td></tr>
+          <tr><td>Nitrile gloves</td><td>Box of 100</td><td class="n">1</td><td class="n">$12</td></tr>
+          <tr><td>Misc.</td><td>Plastic funnel, PP spacers (cut from a bottle cap), tape, permanent marker</td><td class="n">–</td><td class="n">$5</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>About $220 if the multimeter, thermometer and scale are already on hand</td><td></td><td class="n">≈ $276</td></tr></tfoot>
+      </table>
+      </div>
+      <p><strong>Optional data logger (about $25):</strong> an Arduino Nano clone with an INA219 current/voltage sensor
+        module logs cell voltage and current every second to a laptop over USB. It turns the polarisation runs into
+        clean time-series data and is a good small electronics add-on, but it is not needed for the first round of tests.</p>
+    </section>
+
+    <!-- Safety -->
+    <section id="safety" class="section prose">
+      <h2 class="section-title">Safety</h2>
+      <div class="callout danger">
+        <p><strong>Two hazards drive every rule below: KOH is strongly corrosive (it can blind in seconds), and
+          hydrogen mixed with oxygen or air is explosive across a very wide range (4–75% H₂ in air).</strong>
+          The design keeps both small: dilute electrolyte, and less than 100 mL of hydrogen at any time.</p>
+      </div>
+
+      <h3>Handling KOH</h3>
+      <ul>
+        <li>Splash goggles and nitrile gloves on whenever the KOH container is open, including when making, pouring and
+          disposing of it. Long sleeves and closed shoes.</li>
+        <li>Always add KOH to water, never water to KOH, in small portions, in a plastic (PP/HDPE) jug standing in ice water.
+          Never use aluminium, zinc or galvanised containers or tools: KOH attacks them and makes hydrogen.</li>
+        <li>Keep a bottle of clean water within reach as an eyewash. For eye contact: rinse for at least 15 minutes and get
+          medical help. For skin: rinse with lots of water (KOH feels soapy, not hot, so keep rinsing).</li>
+        <li>Label the storage bottle "Potassium hydroxide 10% — corrosive", keep it capped (it absorbs CO₂ from the air)
+          and out of reach of children and pets. Never store it in a food or drink container.</li>
+        <li>Wipe small spills with lots of water, then a weak citric acid solution. Do not neutralise a large or concentrated
+          spill with strong acid: the reaction gets hot.</li>
+      </ul>
+
+      <h3>Keeping hydrogen and oxygen separate</h3>
+      <ul>
+        <li>Each gas goes into its own cylinder and is never combined. This is not an "HHO" or "Brown's gas" generator:
+          those mix the gases on purpose and are a common cause of home explosions.</li>
+        <li>Nothing is ever sealed, capped or connected to tubing, and gas is never stored or compressed.</li>
+        <li>Stop each run before the gas level reaches the 90 mL mark, so bubbles never spill out from under the rim into
+          the shared space above the bath.</li>
+        <li>Worst case check: 100 mL of H₂ would need only 2.5 L of air to dilute it below 4%. A ventilated room holds
+          tens of thousands of litres, so a full release is harmless as long as nothing ignites it at the source.</li>
+        <li>After a run, vent the gas by lifting each cylinder slowly, one at a time, with the power off.</li>
+      </ul>
+
+      <h3>Ventilation and ignition sources</h3>
+      <ul>
+        <li>Work by an open window or with a fan blowing across the bench, away from stoves, candles, heaters and
+          anything that sparks.</li>
+        <li>No flame tests ("pop" tests) inside, and no lighting the collected gas.</li>
+        <li>Make and break electrical connections with the power supply output switched off, and keep the power supply
+          and clips at least 30 cm from the top of the cylinders so a spark cannot reach escaping gas.</li>
+      </ul>
+
+      <h3>Electrical and chemical</h3>
+      <ul>
+        <li>The cell runs below 5 V, so shock risk is low, but the power supply is mains powered: keep the electrolyte tub
+          in a tray that can hold a full spill, below and away from the supply, and plug into a GFCI outlet.</li>
+        <li>Never add salt (NaCl) or use tap water: chloride makes toxic chlorine gas at the anode.</li>
+        <li>Never use stainless steel as the anode. If the electrolyte turns yellow, chromium may have dissolved; stop,
+          and take that electrolyte to a household hazardous waste depot instead of the drain.</li>
+        <li>Unattended runs are not allowed. Stay at the bench for the whole run.</li>
+      </ul>
+
+      <h3>Disposal</h3>
+      <p>Reuse the same electrolyte for all the tests. At the end, dilute it about tenfold with water, add citric acid
+        slowly (about 90 g for the whole 700 mL batch) until pH strips read 6–9, then flush it down the drain with
+        plenty of water, after checking local sewer rules. Any discoloured electrolyte goes to hazardous waste.</p>
+    </section>
+
+    <!-- Build -->
+    <section id="build" class="section prose">
+      <h2 class="section-title">Build steps</h2>
+      <ol class="steps">
+        <li><strong>Prepare the electrodes.</strong> Cut two 30 cm lengths of nickel strip. Sand both faces lightly with fine
+          sandpaper, wash with dish soap and rinse with distilled water so the surface is clean and repeatable.</li>
+        <li><strong>Insulate the leads.</strong> Mark 5 cm at one end of each strip as the active area. Slide adhesive-lined
+          heat-shrink over the rest, leaving the last 3 cm bare at the far end for the clip, and shrink it. The adhesive
+          must seal at the edge of the active area or electrolyte will creep under it and change the area.</li>
+        <li><strong>Bend into a J.</strong> Bend each strip so the active 5 cm points straight up, then runs along the bottom of
+          the tub and up over the side wall. Measure and record the exposed area with a ruler (target 10 cm², both faces).</li>
+        <li><strong>Make the support.</strong> Cut two holes in the tub lid, just large enough for the cylinders to slide
+          through, about 4–5 cm apart (centre to centre). Cut a 1 cm notch in the lid edge as a vent so the lid can never seal.
+          Glue or tape small PP spacers so each cylinder rim sits 1 cm above the tub floor.</li>
+        <li><strong>Calibrate the cylinders.</strong> The scale reads upside down when inverted. Check a few marks by injecting
+          known volumes of air with a syringe into a water-filled inverted cylinder.</li>
+        <li><strong>Mix the electrolyte</strong> (goggles and gloves on): 678 mL distilled water in the HDPE jug in ice water,
+          then 84.8 g KOH flakes a few grams at a time, stirring with a plastic spoon. Let it cool to room temperature.</li>
+        <li><strong>Assemble.</strong> Place the electrodes in the empty tub and pour in the electrolyte. Fill each cylinder to the
+          brim with electrolyte, cover the mouth with a small square of plastic sheet, turn it over, lower it into the bath
+          through the lid and slide the sheet away underwater. Guide each active strip up into a cylinder mouth.</li>
+        <li><strong>Leak and bubble check.</strong> Connect the supply (output off), set the current limit to 0.10 A and turn it
+          on. Bubbles should rise only inside each cylinder, with roughly twice as many on the negative side. If bubbles
+          escape outside a cylinder, reposition the electrode.</li>
+      </ol>
+    </section>
+
+    <!-- Testing -->
+    <section id="testing" class="section prose">
+      <h2 class="section-title">Test plan</h2>
+      <p>Before every run, record: date, electrolyte batch and age, electrode area, bath temperature, station pressure
+        (from the nearest weather station), and room conditions. Each test is repeated three times to get a spread.</p>
+
+      <h3>Test 1: Faradaic efficiency</h3>
+      <ul>
+        <li>Constant current at 0.2, 0.4, 0.6, 0.8 and 1.0 A.</li>
+        <li>Every minute, record elapsed time, H₂ and O₂ volumes, cell voltage (multimeter at the electrode clips), and
+          bath temperature. At the end, measure the liquid head h in each cylinder with a ruler.</li>
+        <li>Discard the first 2–3 minutes: the electrolyte starts out saturated with air, and some O₂ dissolves before
+          bubbles appear, so the H₂ : O₂ ratio starts above 2.</li>
+        <li>Analysis: slope of moles vs time ÷ I/(zF), for each gas. Expected: 95–100% for H₂, slightly lower for O₂.</li>
+      </ul>
+
+      <h3>Test 2: Polarisation curve</h3>
+      <ul>
+        <li>Step the current up: 0.01, 0.02, 0.05, 0.1, 0.2, 0.3 … 1.0 A, holding each step 60 s and recording the
+          voltage at the end of the hold. Then step back down to check for hysteresis.</li>
+        <li>Analysis: fit V = E₀ + b·log₁₀(j) + R·I by least squares. Compare the fitted R with the conductivity estimate
+          (0.9 Ω) and b with typical Tafel slopes for nickel.</li>
+      </ul>
+
+      <h3>Test 3: Electrolyte concentration</h3>
+      <ul>
+        <li>Repeat Test 2 at 5, 10 and 15 wt% KOH (15 wt% is the upper limit for this build).</li>
+        <li>Expected: the fitted R falls as conductivity rises; kinetic terms barely change.</li>
+      </ul>
+
+      <h3>Test 4: Temperature</h3>
+      <ul>
+        <li>Stand the tub in a warm water bath and repeat Test 2 at 20, 30 and 40 °C (40 °C maximum).</li>
+        <li>Expected: lower voltage at every current, because both conductivity and reaction rates rise with temperature.</li>
+      </ul>
+
+      <h3>Test 5 (optional): Cathode material</h3>
+      <ul>
+        <li>Swap the cathode only for a 316 stainless steel strip of the same area and repeat Test 2. The anode stays nickel.</li>
+      </ul>
+
+      <h3>Data sheet</h3>
+      <p>Each run is saved as one CSV file with these columns (a blank template and an analysis script are linked below):</p>
+      <span class="eq">run_id, time_min, current_A, voltage_V, temp_C, pressure_kPa, h2_mL, o2_mL, head_h2_cm, head_o2_cm, notes</span>
+      <p><a href="data-template.csv" download>Download the CSV template →</a> &nbsp; <a href="analysis.py" download>Download the analysis script (Python) →</a></p>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section prose">
+      <h2 class="section-title">Results</h2>
+      <div class="callout note">
+        <p><strong>Coming after the build.</strong> This section will hold the measured Faradaic efficiencies, the fitted
+          polarisation curves compared with the prediction above, photos of the cell, and what I would change in a
+          second version.</p>
+      </div>
+    </section>
+
+    <section class="section prose">
+      <h2 class="section-title">References</h2>
+      <ol class="refs">
+        <li>Woo, A. L.-W. (1968). M.Sc. thesis on the electrical conductance of concentrated aqueous NaOH and KOH solutions
+          at 25–65 °C, South Dakota State University. Used for KOH conductivity (≈0.42 S/cm at 2.3 N, 25 °C).</li>
+        <li>Gilliam, R. J., Graydon, J. W., Kirk, D. W., &amp; Thorpe, S. J. (2007). A review of specific conductivities of
+          potassium hydroxide solutions for various concentrations and temperatures. <em>Int. J. Hydrogen Energy</em>, 32, 359–364.</li>
+        <li>Zeng, K., &amp; Zhang, D. (2010). Recent progress in alkaline water electrolysis for hydrogen production and applications.
+          <em>Progress in Energy and Combustion Science</em>, 36, 307–326.</li>
+        <li>Bard, A. J., &amp; Faulkner, L. R. (2001). <em>Electrochemical Methods</em>, 2nd ed. Wiley. (Faraday's law, Tafel kinetics.)</li>
+      </ol>
+    </section>
+
+    <footer class="footer">© <span id="year"></span> Jesse Igberase · <a href="../">Back to portfolio</a></footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.getElementById('theme-toggle');
+    const label = toggle.querySelector('span');
+    const setLabel = () => label.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+    setLabel();
+    toggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      setLabel();
+    });
+
+    const links = [...document.querySelectorAll('#rail-nav a')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && e.target.id) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => observer.observe(s));
+
+    // Faraday's law calculator
+    const F = 96485.33, Rg = 8.314;
+    const $ = id => document.getElementById(id);
+    function pSat(Tc) { // Antoine equation for water, kPa (1–100 °C)
+      return 0.133322 * Math.pow(10, 8.07131 - 1730.63 / (233.426 + Tc));
+    }
+    function calc() {
+      const I = +$('c-i').value, t = +$('c-t').value * 60, V = +$('c-v').value;
+      const Tk = +$('c-T').value + 273.15, P = +$('c-p').value;
+      const q = I * t;
+      const pGas = (P - 0.93 * pSat(Tk - 273.15)) * 1000; // Pa
+      const nH2 = q / (2 * F), nO2 = q / (4 * F);
+      const vol = n => n * Rg * Tk / pGas * 1e6; // mL
+      const E = V * q; // J
+      $('o-q').textContent = q.toFixed(0) + ' C';
+      $('o-h2').textContent = vol(nH2).toFixed(1) + ' mL';
+      $('o-o2').textContent = vol(nO2).toFixed(1) + ' mL';
+      $('o-ev').textContent = V > 0 ? (148 / V).toFixed(0) + ' %' : '–';
+      $('o-e').textContent = (E / 1000).toFixed(2) + ' kJ (' + (E / 3600).toFixed(2) + ' Wh)';
+      $('o-se').textContent = (26.59 * V).toFixed(1) + ' kWh/kg H₂';
+      $('o-heat').textContent = Math.max(0, (V - 1.48) * I).toFixed(2) + ' W';
+    }
+    document.querySelectorAll('#calc input').forEach(i => i.addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
