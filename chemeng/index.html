@@ -3,343 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jesse Igberase | Chemical Engineering Portfolio</title>
-  <meta name="description" content="Jesse Igberase, Chemical Engineering student at Dalhousie University. Process, lab and design projects.">
+  <title>Jesse Igberase, chemical engineering</title>
+  <meta name="description" content="Jesse Igberase studies chemical engineering at Dalhousie. Heat exchangers, distillation, electrolysis, and the calculators and models built along the way.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    // Apply saved theme before paint to avoid a flash
-    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-  <!-- Side rail navigation (desktop) -->
-  <aside class="rail">
-    <nav id="rail-nav">
-      <a href="#intro" class="active">Intro</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
+<div class="sheet">
+
+  <header class="titleblock">
+    <div class="tb-name">
+      <h1>Jesse Igberase</h1>
+      <p>Chemical engineering, Dalhousie University</p>
+    </div>
+    <dl class="tb-cells">
+      <div><dt>Based in</dt><dd>Halifax, NS</dd></div>
+      <div><dt>B.Eng.</dt><dd>Apr 2029</dd></div>
+      <div><dt>Looking for</dt><dd>Co-op, process / metallurgy</dd></div>
+      <div><dt>Rev.</dt><dd>Dec 2026</dd></div>
+    </dl>
+    <nav class="tb-nav" aria-label="Sections">
+      <a href="#equipment">Equipment list</a>
+      <a href="#labs">Class labs</a>
+      <a href="#work">Work</a>
+      <a href="#school">School</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐ <span>Dark</span></button>
-  </aside>
+  </header>
 
-  <main>
-    <!-- Intro -->
-    <section id="intro" class="hero">
-      <p class="meta">Last updated: <span id="updated">December 2026</span></p>
-      <p class="kicker">Chemical engineering portfolio</p>
-      <h1>Jesse<br>Igberase</h1>
-      <h2 class="role">Chemical Engineering Student · Dalhousie University</h2>
-      <p class="lead">I'm a chemical engineering student in Halifax, NS, interested in process engineering
-        and metallurgy. I like turning mass and energy balances, fluid mechanics and lab data into
-        clear answers, and I'm building small benchtop versions of real process equipment at home, along with software tools to design them.</p>
-      <div class="buttons">
-        <a class="btn btn-dark" href="mailto:js474333@dal.ca">Email me</a>
-        <a class="btn btn-linkedin" href="https://www.linkedin.com/in/jesse-igberase-63305824a/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-github" href="https://github.com/jesseigberase-tech" target="_blank" rel="noopener">GitHub</a>
+  <section class="intro">
+    <p>Most of what's on this page started as a homework problem I couldn't leave alone. A furnace
+      radiation question turned into a calculator. A distillation lab turned into a column designer.
+      A heat exchanger from class got sized properly and modelled in 3D so I could see what 180 tubes
+      actually look like inside a shell.</p>
+    <p>I'm also building small versions of process equipment at home, starting with an electrolysis
+      cell, then a packed distillation column and a biodiesel reactor. Each one gets a write-up with
+      the numbers I predicted and the numbers I actually got.</p>
+    <p class="intro-contact"><a href="mailto:js474333@dal.ca">js474333@dal.ca</a>
+      <a href="https://www.linkedin.com/in/jesse-igberase-63305824a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/jesseigberase-tech" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
+
+  <section id="equipment">
+    <h2 class="sec"><span>A</span>Equipment list</h2>
+    <p class="sec-note">Tagged the way they'd show up on a P&amp;ID. 100-series are design work,
+      200-series are things I'm physically building.</p>
+
+    <article class="item">
+      <p class="tag">E-101</p>
+      <div class="item-body">
+        <h3><a href="heat-exchanger-cad/">Shell-and-tube methanol cooler</a></h3>
+        <p class="spec">781 kW &middot; TEMA BEM &middot; 180 tubes &middot; Python + FreeCAD</p>
+        <p>Took a methanol cooling duty from a heat balance all the way to a 3D model and a general
+          arrangement drawing. A Python script does the thermal sizing (Kern method, LMTD with the F
+          correction) and the ASME and TEMA wall thickness checks, then hands its numbers to a scripted
+          FreeCAD model: shell, tube bundle, baffles, tubesheets, bonnets, nozzles and saddles. Change
+          the duty and the whole thing rebuilds.</p>
+        <p class="links"><a href="heat-exchanger-cad/">Model, drawings and STEP files</a></p>
       </div>
-    </section>
+      <a class="item-fig" href="heat-exchanger-cad/"><img src="heat-exchanger-cad/img/preview.png" alt="Cutaway render of the shell-and-tube heat exchanger" loading="lazy"></a>
+      <p class="status">Done</p>
+    </article>
 
-    <!-- Projects -->
-    <section id="projects" class="section">
-      <h2 class="section-title">Academic projects</h2>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">CHEE 2203 · Dalhousie University · Winter 2026 · <span class="status done">Completed</span></p>
-          <h3>Batch Distillation &amp; Azeotropes</h3>
-          <ul class="points">
-            <li>Ran single-stage batch distillations of a binary mixture (starting at 80 mol% light component)
-              in an interactive simulator, across three draw-off sizes.</li>
-            <li>Compared an ideal mixture with a minimum-boiling azeotrope, building distillation curves and
-              x–y diagrams for each.</li>
-            <li>Found component boiling points of about 77 °C and 105 °C, and showed the azeotropic system
-              needs a higher starting temperature to separate.</li>
-          </ul>
-          <ul class="tags"><li>Separations</li><li>VLE / x–y diagrams</li><li>Excel</li></ul>
-        </div>
-        <figure class="project-figure chart-wrap">
-          <svg class="chart" viewBox="0 0 400 300" role="img" aria-label="Still temperature rises from 79.8 to 85.9 degrees C as 0.77 mol of a 1 mol batch is distilled">
-            <line x1="48" x2="384" y1="239.1" y2="239.1" class="grid"/><text x="40" y="243.1" text-anchor="end">80</text><line x1="48" x2="384" y1="171.7" y2="171.7" class="grid"/><text x="40" y="175.7" text-anchor="end">82</text><line x1="48" x2="384" y1="104.3" y2="104.3" class="grid"/><text x="40" y="108.3" text-anchor="end">84</text><line x1="48" x2="384" y1="36.9" y2="36.9" class="grid"/><text x="40" y="40.9" text-anchor="end">86</text><text x="48.0" y="274" text-anchor="middle">0.0</text><text x="132.0" y="274" text-anchor="middle">0.2</text><text x="216.0" y="274" text-anchor="middle">0.4</text><text x="300.0" y="274" text-anchor="middle">0.6</text><text x="384.0" y="274" text-anchor="middle">0.8</text>
-            <text x="216.0" y="294" text-anchor="middle">Moles distilled (of 1 mol feed)</text>
-            <text x="12" y="138.0" text-anchor="middle" transform="rotate(-90 12 138.0)">Still temperature (°C)</text>
-            <polyline points="48.0,245.9 90.0,239.1 127.8,229.0 169.8,215.5 207.6,202.1 249.6,181.8 291.6,154.9 329.4,111.0 371.4,40.2" class="line"/>
-            <g class="dots"><circle cx="48.0" cy="245.9" r="3.5"/><circle cx="90.0" cy="239.1" r="3.5"/><circle cx="127.8" cy="229.0" r="3.5"/><circle cx="169.8" cy="215.5" r="3.5"/><circle cx="207.6" cy="202.1" r="3.5"/><circle cx="249.6" cy="181.8" r="3.5"/><circle cx="291.6" cy="154.9" r="3.5"/><circle cx="329.4" cy="111.0" r="3.5"/><circle cx="371.4" cy="40.2" r="3.5"/></g>
-          </svg>
-          <figcaption>Ideal system, 0.10 mol per flask: the still heats up as the light component is used up.</figcaption>
-        </figure>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">CHEE 2203 · Dalhousie University · Winter 2026 · <span class="status done">Completed</span></p>
-          <h3>Aspirin Synthesis &amp; Purification</h3>
-          <ul class="points">
-            <li>Synthesised acetylsalicylic acid from salicylic acid and acetic anhydride under reflux in a
-              virtual lab (Royal Society of Chemistry), over three trials.</li>
-            <li>Purified the crude product by vacuum filtration and recrystallisation from ethanol, and checked
-              purity with thin-layer chromatography.</li>
-            <li>Calculated yields with limiting-reagent analysis and studied how reaction time and temperature
-              affect yield, finding an optimum near 20 minutes at 80 °C.</li>
-          </ul>
-          <ul class="tags"><li>Batch reaction</li><li>Crystallisation</li><li>TLC</li><li>Yield analysis</li></ul>
-        </div>
-        <div class="project-figure stats">
-          <div class="stat"><span class="num">74.3%</span><span class="lbl">Average crude yield<br>(±0.6%, 3 trials)</span></div>
-          <div class="stat"><span class="num">60%</span><span class="lbl">Yield after<br>recrystallisation</span></div>
-          <div class="stat"><span class="num">80 °C</span><span class="lbl">Best temperature,<br>~20 min reaction</span></div>
-        </div>
-      </article>
-
-      <h2 class="section-title sub-title">Home benchtop builds</h2>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Electrochemistry · <span class="status wip">In progress</span></p>
-          <h3>Alkaline Electrolysis Cell</h3>
-          <p>A small alkaline water electrolyser that splits water into hydrogen and oxygen. The goal is to measure gas production against current, compare it with Faraday's law, and work out the cell's efficiency.</p>
-          <ul class="tags"><li>Electrochemistry</li><li>Energy balances</li><li>Data logging</li></ul>
-          <div class="project-links"><span class="soon">Build log and results coming soon</span></div>
-        </div>
-        <div class="project-figure"><span>Build photo</span></div>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Separation processes · <span class="status wip">In progress</span></p>
-          <h3>Fractional Distillation Column</h3>
-          <p>A benchtop packed column for separating a binary mixture. Building on my university distillation lab, I'll test how reflux ratio affects product purity and compare the results with a McCabe–Thiele analysis.</p>
-          <ul class="tags"><li>Separations</li><li>VLE</li><li>McCabe–Thiele</li></ul>
-          <div class="project-links"><span class="soon">Build log and results coming soon</span></div>
-        </div>
-        <div class="project-figure"><span>Build photo</span></div>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Reaction engineering · <span class="status wip">In progress</span></p>
-          <h3>Biodiesel Reactor</h3>
-          <p>A small batch reactor that turns vegetable oil into biodiesel by transesterification. I'll track conversion and yield across different temperatures, catalyst amounts and reaction times.</p>
-          <ul class="tags"><li>Batch reactor</li><li>Kinetics</li><li>Yield analysis</li></ul>
-          <div class="project-links"><span class="soon">Build log and results coming soon</span></div>
-        </div>
-        <div class="project-figure"><span>Build photo</span></div>
-      </article>
-
-      <h2 class="section-title sub-title">Engineering design tools</h2>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Thermal unit operations · <span class="status done">Built</span></p>
-          <h3>Thermal Unit Operations Calculator</h3>
-          <p>A calculator I built for furnace and enclosure radiation problems from my Thermal Unit
-            Operations course. It works through gas emissivity and absorptivity, mean beam length and
-            radiant heat transfer step by step, showing each intermediate value.</p>
-          <ul class="tags"><li>Radiation heat transfer</li><li>Gas emissivity</li><li>Furnace design</li></ul>
-          <div class="project-links"><a href="https://www.youtube.com/shorts/gQUxKrUiVUc" target="_blank" rel="noopener">Watch the demo on YouTube →</a></div>
-        </div>
-        <div class="project-figure video">
-          <iframe src="https://www.youtube-nocookie.com/embed/gQUxKrUiVUc" title="Thermal Unit Operations Calculator demo" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Separation processes · <span class="status wip">Up next</span></p>
-          <h3>Distillation Column Designer</h3>
-          <p>Builds on my distillation lab: designs binary columns with McCabe–Thiele and the
-            Fenske–Underwood–Gilliland shortcut method, plots operating lines and stages, and shows how
-            reflux ratio drives the number of trays.</p>
-          <ul class="tags"><li>VLE</li><li>Separations</li></ul>
-          <div class="project-links"><span class="soon">Coming soon</span></div>
-        </div>
-        <div class="project-figure"><span>Diagram / screenshot</span></div>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Fluid mechanics · <span class="status planned">Planned</span></p>
-          <h3>Pump &amp; Piping System Calculator</h3>
-          <p>Builds system curves from Darcy–Weisbach friction losses and the Colebrook equation, checks
-            NPSH, and finds the pump operating point for a given pipe network.</p>
-          <ul class="tags"><li>Fluid mechanics</li><li>Pumps</li></ul>
-          <div class="project-links"><span class="soon">Coming soon</span></div>
-        </div>
-        <div class="project-figure"><span>Diagram / screenshot</span></div>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Heat transfer · <span class="status planned">Planned</span></p>
-          <h3>Shell-and-Tube Heat Exchanger Sizer</h3>
-          <p>Sizes shell-and-tube exchangers with the LMTD and ε-NTU methods, with pressure-drop checks and
-            a simple cost estimate.</p>
-          <ul class="tags"><li>Heat transfer</li><li>Thermal unit operations</li></ul>
-          <div class="project-links"><span class="soon">Coming soon</span></div>
-        </div>
-        <div class="project-figure"><span>Diagram / screenshot</span></div>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Reaction engineering · <span class="status planned">Planned</span></p>
-          <h3>Reactor Design Simulator</h3>
-          <p>Compares CSTR and PFR designs for different reaction kinetics, including conversion and
-            temperature profiles and reactors in series.</p>
-          <ul class="tags"><li>Kinetics</li><li>Reactor design</li></ul>
-          <div class="project-links"><span class="soon">Coming soon</span></div>
-        </div>
-        <div class="project-figure"><span>Diagram / screenshot</span></div>
-      </article>
-
-      <h2 class="section-title sub-title">CAD &amp; equipment design</h2>
-
-      <article class="project">
-        <div class="project-text">
-          <p class="project-meta">Heat transfer · Mechanical design · <span class="status done">Built</span></p>
-          <h3>Shell-and-Tube Heat Exchanger (TEMA BEM)</h3>
-          <p>A 781 kW methanol cooler taken from process duty to a parametric 3D model. A Python sizing script
-            (Kern method, LMTD and F-correction, ASME and TEMA thickness checks) drives a scripted FreeCAD model
-            with 180 tubes, baffles, tubesheets, bonnets, nozzles and saddles, exported to STEP with a full
-            GA drawing and bill of materials.</p>
-          <ul class="tags"><li>FreeCAD / Python</li><li>STEP</li><li>Heat transfer</li><li>TEMA</li></ul>
-          <div class="project-links"><a href="heat-exchanger-cad/">View the model and drawings →</a></div>
-        </div>
-        <div class="project-figure"><img src="heat-exchanger-cad/img/preview.png" alt="Cutaway render of the shell-and-tube heat exchanger"></div>
-      </article>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="section">
-      <h2 class="section-title">Leadership &amp; work experience</h2>
-      <div class="entry">
-        <p class="entry-date">SUMMERS 2024 &amp; 2025</p>
-        <div>
-          <h3>Camp Director · City of Fredericton</h3>
-          <p>Helped run the day-to-day schedule of a youth skate camp for two summers, responsible for every
-            camper's safety. Helped deliver a province-wide event with professional skateboarder TJ Rogers.</p>
-        </div>
+    <article class="item">
+      <p class="tag">H-101</p>
+      <div class="item-body">
+        <h3>Furnace radiation calculator</h3>
+        <p class="spec">Thermal Unit Operations &middot; gas emissivity &middot; mean beam length</p>
+        <p>Radiation problems in Thermal Unit Operations take a dozen lookups and it's easy to lose a
+          factor somewhere in the middle. This calculator works through gas emissivity and absorptivity,
+          mean beam length and the radiant exchange one step at a time and shows every intermediate
+          value, so I can check my hand work against it line by line.</p>
+        <p class="links"><a href="https://www.youtube.com/shorts/gQUxKrUiVUc" target="_blank" rel="noopener">Demo on YouTube</a></p>
       </div>
-      <div class="entry">
-        <p class="entry-date">APRIL 2025</p>
-        <div>
-          <h3>Team Helper · Halifax Hoopers</h3>
-          <p>Supported game-day operations, setting up and taking down the movable court for a professional
-            basketball team.</p>
-        </div>
+      <div class="item-fig video">
+        <iframe src="https://www.youtube-nocookie.com/embed/gQUxKrUiVUc" title="Furnace radiation calculator demo" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
+      <p class="status">Done</p>
+    </article>
 
-      <h2 class="section-title sub-title">Volunteer &amp; student involvement</h2>
-      <div class="entry">
-        <p class="entry-date">2025 – PRESENT</p>
-        <div>
-          <h3>Volunteer · Play4All</h3>
-          <p>Help run inclusive recreational events for children of diverse abilities across Halifax.</p>
-        </div>
+    <article class="item no-fig">
+      <p class="tag">T-101</p>
+      <div class="item-body">
+        <h3>Distillation column designer</h3>
+        <p class="spec">McCabe&ndash;Thiele &middot; Fenske&ndash;Underwood&ndash;Gilliland &middot; browser tool</p>
+        <p>The follow-up to my batch distillation lab. It designs binary columns two ways, stepping
+          stages on the x&ndash;y diagram and the shortcut method, and lets you drag the reflux ratio to
+          watch the tray count climb as you approach minimum reflux.</p>
       </div>
-      <div class="entry">
-        <p class="entry-date">2024 – PRESENT</p>
-        <div>
-          <h3>Member · Dalhousie Black Student Association &amp; Black Business Students Association</h3>
-          <p>Help host cultural events connecting African, Caribbean and African Nova Scotian students, plus
-            networking and mentorship programs.</p>
-        </div>
+      <p class="status">In progress</p>
+    </article>
+
+    <article class="item no-fig">
+      <p class="tag">EC-201</p>
+      <div class="item-body">
+        <h3>Alkaline electrolysis cell</h3>
+        <p class="spec">KOH electrolyte &middot; nickel electrodes &middot; split gas collection</p>
+        <p>A small water electrolyser that collects hydrogen and oxygen separately. The plan is to run
+          it from 0.1 to 1 A, measure gas volume against Faraday's law, and work out how much of the
+          input energy actually ends up in the hydrogen.</p>
       </div>
-      <div class="entry">
-        <p class="entry-date">MEMBER</p>
-        <div>
-          <h3>Engineers Without Borders</h3>
-          <p>Part of an engineering group focused on inclusion and support for people of all backgrounds.</p>
-        </div>
+      <p class="status">Building</p>
+    </article>
+
+    <article class="item no-fig">
+      <p class="tag">T-201</p>
+      <div class="item-body">
+        <h3>Benchtop packed column</h3>
+        <p class="spec">Binary separation &middot; reflux ratio vs. purity</p>
+        <p>The physical version of T-101. I want to see how close a homemade packed column gets to
+          the stage count the designer predicts, and how much reflux it takes to get there.</p>
       </div>
-    </section>
+      <p class="status">Next</p>
+    </article>
 
-    <!-- Education -->
-    <section id="education" class="section">
-      <h2 class="section-title">Education</h2>
-      <div class="entry">
-        <p class="entry-date">EXPECTED APR 2029</p>
-        <div>
-          <h3>Bachelor of Engineering, Chemical Engineering · Dalhousie University</h3>
-          <p>Relevant coursework: Material &amp; Energy Balances, Chemical Reaction Engineering, Thermal Unit
-            Operations, Fluid Mechanics, Transport Phenomena, Materials Engineering.</p>
-          <p>Coursework included calculating flow rates, heat loads and equipment limits from material and
-            energy balances and PFDs, and analysing pressure losses in piping systems.</p>
-        </div>
+    <article class="item no-fig">
+      <p class="tag">R-201</p>
+      <div class="item-body">
+        <h3>Biodiesel batch reactor</h3>
+        <p class="spec">Transesterification &middot; temperature, catalyst, time</p>
+        <p>Vegetable oil to biodiesel in a small stirred batch. I'll vary temperature, catalyst loading
+          and reaction time and track conversion and yield for each run.</p>
       </div>
-    </section>
+      <p class="status">Later</p>
+    </article>
 
-    <!-- Skills -->
-    <section id="skills" class="section">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills">
-        <div>
-          <h3>Technical</h3>
-          <ul>
-            <li>Mass balances across process streams; grade vs. recovery</li>
-            <li>Sampling, sample preparation &amp; lab notebooks</li>
-            <li>Process data analysis: Excel, Power BI, MATLAB</li>
-            <li>Technical reports &amp; presentations</li>
-            <li>Web development (HTML, CSS)</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Professional</h3>
-          <ul>
-            <li>Safety mindset</li>
-            <li>Teamwork across operations and support teams</li>
-            <li>Adaptable; open to relocation and rotation work</li>
-            <li>Full Canadian driver's licence</li>
-          </ul>
-        </div>
+    <div class="queue">
+      <p class="queue-head">Also on the list</p>
+      <ul>
+        <li><span>P-101</span> Pump and piping calculator: system curves from Darcy&ndash;Weisbach and Colebrook, NPSH check, operating point.</li>
+        <li><span>R-101</span> Reactor design simulator: CSTR vs. PFR, conversion and temperature profiles, reactors in series.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="labs">
+    <h2 class="sec"><span>B</span>Class labs</h2>
+    <p class="sec-note">From CHEE 2203, Winter 2026. Short versions of what we did and what came out.</p>
+
+    <article class="lab">
+      <div class="lab-text">
+        <h3>Batch distillation and azeotropes</h3>
+        <p>Ran single-stage batch distillations of a binary mixture starting at 80 mol% light component,
+          at three draw-off sizes, in an interactive simulator. Then did it again with a minimum-boiling
+          azeotrope. Built distillation curves and x&ndash;y diagrams for both. The pure components boil
+          at about 77 &deg;C and 105 &deg;C, and the azeotropic system needs a higher starting temperature
+          before it separates at all.</p>
       </div>
-    </section>
+      <figure class="lab-fig">
+        <svg class="chart" viewBox="0 0 400 300" role="img" aria-label="Still temperature rises from 79.8 to 85.9 degrees C as 0.77 mol of a 1 mol batch is distilled">
+          <line x1="48" x2="384" y1="239.1" y2="239.1" class="grid"/><text x="40" y="243.1" text-anchor="end">80</text><line x1="48" x2="384" y1="171.7" y2="171.7" class="grid"/><text x="40" y="175.7" text-anchor="end">82</text><line x1="48" x2="384" y1="104.3" y2="104.3" class="grid"/><text x="40" y="108.3" text-anchor="end">84</text><line x1="48" x2="384" y1="36.9" y2="36.9" class="grid"/><text x="40" y="40.9" text-anchor="end">86</text><text x="48.0" y="274" text-anchor="middle">0.0</text><text x="132.0" y="274" text-anchor="middle">0.2</text><text x="216.0" y="274" text-anchor="middle">0.4</text><text x="300.0" y="274" text-anchor="middle">0.6</text><text x="384.0" y="274" text-anchor="middle">0.8</text>
+          <text x="216.0" y="294" text-anchor="middle">Moles distilled (of 1 mol feed)</text>
+          <text x="12" y="138.0" text-anchor="middle" transform="rotate(-90 12 138.0)">Still temperature (°C)</text>
+          <polyline points="48.0,245.9 90.0,239.1 127.8,229.0 169.8,215.5 207.6,202.1 249.6,181.8 291.6,154.9 329.4,111.0 371.4,40.2" class="line"/>
+          <g class="dots"><circle cx="48.0" cy="245.9" r="3"/><circle cx="90.0" cy="239.1" r="3"/><circle cx="127.8" cy="229.0" r="3"/><circle cx="169.8" cy="215.5" r="3"/><circle cx="207.6" cy="202.1" r="3"/><circle cx="249.6" cy="181.8" r="3"/><circle cx="291.6" cy="154.9" r="3"/><circle cx="329.4" cy="111.0" r="3"/><circle cx="371.4" cy="40.2" r="3"/></g>
+        </svg>
+        <figcaption>Ideal system, 0.10 mol per flask. The still heats up as the light component runs out.</figcaption>
+      </figure>
+    </article>
 
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <h2 class="section-title">Contact</h2>
-      <p class="lead">Looking for co-op and summer roles in process engineering and metallurgy. Based in
-        Halifax, NS and open to relocation.</p>
-      <div class="buttons">
-        <a class="btn btn-dark" href="mailto:js474333@dal.ca">Email me</a>
-        <a class="btn btn-linkedin" href="https://www.linkedin.com/in/jesse-igberase-63305824a/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-github" href="https://github.com/jesseigberase-tech" target="_blank" rel="noopener">GitHub</a>
+    <article class="lab">
+      <div class="lab-text">
+        <h3>Aspirin synthesis and purification</h3>
+        <p>Made acetylsalicylic acid from salicylic acid and acetic anhydride under reflux in the Royal
+          Society of Chemistry virtual lab, three trials. Vacuum filtered, recrystallised from ethanol,
+          checked purity by TLC, and worked out yields from the limiting reagent. Then varied time and
+          temperature to find where the yield peaks.</p>
       </div>
-    </section>
+      <table class="lab-fig results">
+        <tr><th>Crude yield</th><td>74.3%</td><td>&plusmn;0.6%, 3 trials</td></tr>
+        <tr><th>After recrystallisation</th><td>60%</td><td>ethanol</td></tr>
+        <tr><th>Best conditions</th><td>80 &deg;C</td><td>about 20 min</td></tr>
+      </table>
+    </article>
+  </section>
 
-    <footer class="footer">© <span id="year"></span> Jesse Igberase · Hosted on GitHub Pages</footer>
-  </main>
+  <section id="work">
+    <h2 class="sec"><span>C</span>Work and everything else</h2>
+    <table class="log">
+      <tr><td>Summers 2024, 2025</td><td><strong>Camp director, City of Fredericton.</strong> Ran the daily
+        schedule for a youth skate camp and was responsible for every kid's safety. Helped put on a
+        province-wide event with pro skateboarder TJ Rogers.</td></tr>
+      <tr><td>Apr 2025</td><td><strong>Game-day crew, Halifax Hoopers.</strong> Set up and tore down the
+        movable court for a pro basketball team.</td></tr>
+      <tr><td>2025 to now</td><td><strong>Volunteer, Play4All.</strong> Help run inclusive rec events for
+        kids of all abilities around Halifax.</td></tr>
+      <tr><td>2024 to now</td><td><strong>Dalhousie Black Student Association and Black Business Students
+        Association.</strong> Cultural events for African, Caribbean and African Nova Scotian students,
+        plus networking and mentorship nights.</td></tr>
+      <tr><td>Member</td><td><strong>Engineers Without Borders.</strong></td></tr>
+    </table>
+  </section>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+  <section id="school">
+    <h2 class="sec"><span>D</span>School and tools</h2>
+    <div class="cols">
+      <div>
+        <h3>B.Eng. Chemical Engineering, Dalhousie</h3>
+        <p>Expected April 2029. Courses that show up in the projects above: Material and Energy Balances,
+          Chemical Reaction Engineering, Thermal Unit Operations, Fluid Mechanics, Transport Phenomena,
+          Materials Engineering.</p>
+      </div>
+      <div>
+        <h3>What I work with</h3>
+        <p>Excel, MATLAB and Power BI for lab and process data. Python for sizing scripts, FreeCAD for
+          models, HTML/CSS/JS for the tools on this page. Comfortable with mass balances across process
+          streams, sampling and lab notebooks, and writing up results. Learning CAD properly next. Full Canadian
+          driver's licence, open to relocating and to rotation work.</p>
+      </div>
+    </div>
+  </section>
 
-    // Dark mode toggle
-    const toggle = document.getElementById('theme-toggle');
-    const label = toggle.querySelector('span');
-    const setLabel = () => label.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
-    setLabel();
-    toggle.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
-      setLabel();
-    });
+  <section id="contact" class="contact">
+    <h2 class="sec"><span>E</span>Contact</h2>
+    <p>I'm looking for co-op and summer roles in process engineering or metallurgy, in Halifax or
+      anywhere else. Email is the fastest way to reach me:
+      <a href="mailto:js474333@dal.ca">js474333@dal.ca</a>.</p>
+    <p class="intro-contact"><a href="https://www.linkedin.com/in/jesse-igberase-63305824a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/jesseigberase-tech" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
 
-    // Highlight the current section in the side rail
-    const links = [...document.querySelectorAll('#rail-nav a')];
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-        }
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    document.querySelectorAll('main section').forEach(s => observer.observe(s));
-  </script>
+  <footer class="foot">
+    <span>Jesse Igberase</span><span>Sheet 1 of 1</span><span>Rev. Dec 2026</span>
+  </footer>
+
+</div>
+
 </body>
 </html>
