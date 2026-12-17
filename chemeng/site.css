@@ -226,3 +226,12 @@ section + section { border-top: 2px solid var(--rule); }
   .foot { grid-template-columns: 1fr; }
   .foot span + span { border-left: 0; border-top: 1px solid var(--rule); }
 }
+
+/* Skills */
+.skillrow { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--hair); }
+.skill-head { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; padding-top: 4px; }
+.skillrow ul { list-style: none; max-width: 44em; }
+.skillrow li { padding: 3px 0 3px 18px; position: relative; font-size: 1rem; }
+.skillrow li::before { content: ""; position: absolute; left: 0; top: .8em; width: 8px; border-top: 1px solid var(--red); }
+.skillrow li b { font-weight: 600; }
+@media (max-width: 700px) { .skillrow { grid-template-columns: 1fr; gap: 6px; } }
